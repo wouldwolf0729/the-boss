@@ -93,7 +93,15 @@ font-size:.78rem;font-weight:900;border:1.5px solid var(--line);background:var(-
 .chip.event{color:#8e1414;border-color:#e57373;background:#fdecea}
 @media(prefers-color-scheme:dark){.chip.money{color:#a5d6a7;background:#17301b;border-color:#2e7d32}
 .chip.event{color:#ffcdd2;background:#3d1a24;border-color:#7a3049}}
-.chip.top{box-shadow:0 0 0 2px var(--gold)}
+ .chip.top{box-shadow:0 0 0 2px var(--gold)}
+.chip.held{background:#1d212b;color:#f7f8fb;border-color:#0a0c11;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.chip.shown{background:transparent;color:var(--muted);border-color:var(--line);border-style:dashed;opacity:.62}
+.chip.pub{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.chip.pub.top{box-shadow:0 0 0 2.5px var(--gold)}
+.chip.hiddenrevealed{background:linear-gradient(150deg,#f6d365,#c9a227);color:#3a2c05;border-color:#a8861b}
+.legend{display:flex;flex-wrap:wrap;gap:7px 16px;align-items:center;margin-top:9px;font-size:.84rem;color:var(--muted);font-weight:700;line-height:1.5}
+.legend .item{display:inline-flex;align-items:center;gap:6px}
+.legend .chip{min-height:22px;padding:1px 7px}
 .chip.hiddenback{background:repeating-linear-gradient(45deg,#23262f 0 6px,#313645 6px 12px);color:#e8c95c;border-color:#23262f}
 .city .lbl{font-size:.76rem;color:var(--muted);font-weight:700;margin:7px 0 3px}
 .cubes{display:flex;flex-direction:column;gap:3px}
@@ -101,13 +109,20 @@ font-size:.78rem;font-weight:900;border:1.5px solid var(--line);background:var(-
 .sq{width:15px;height:15px;border-radius:3px;border:1.5px solid rgba(0,0,0,.4);display:inline-block}
 .sq.small{width:10px;height:10px}
 .hand{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
-.handcard{border:2px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--ink);
-padding:10px 12px;min-width:92px;text-align:center;font-weight:900}
-.handcard .ct{font-size:.8rem;color:var(--muted);font-weight:700}
-.handcard .vl{font-size:1.3rem;margin-top:2px}
-.handcard.money .vl{color:#2e7d32}.handcard.event .vl{color:#b71c1c;font-size:1.12rem}
-@media(prefers-color-scheme:dark){.handcard.money .vl{color:#81c784}.handcard.event .vl{color:#ef9a9a}}
-button.handcard:hover{border-color:var(--gold)}
+.handcard{border:2px solid rgba(0,0,0,.28);border-radius:13px;color:#fff;
+background-color:var(--city,#37474f);
+background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%,rgba(0,0,0,.22));
+box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),0 2px 7px rgba(20,22,34,.22);
+padding:10px 12px;min-width:98px;text-align:center;font-weight:900}
+.handcard .ct{display:flex;align-items:center;justify-content:space-between;gap:8px;
+font-size:.86rem;color:#fff;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.handcard .kind{flex:0 0 auto;background:rgba(255,255,255,.94);color:#263238;border-radius:999px;
+padding:1px 8px;font-size:.72rem;font-weight:900;text-shadow:none}
+.handcard.event .kind{background:#ffecb3;color:#7f0000}
+.handcard .vl{font-size:1.45rem;margin-top:5px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5);letter-spacing:.02em}
+.handcard.event .vl{color:#ffe082;font-size:1.28rem}
+button.handcard:hover{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),0 0 0 2.5px var(--gold)}
+button.handcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .stepper{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:4px 8px;background:var(--panel2)}
 .stepper button{width:40px;height:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--panel);
 color:var(--ink);font-weight:900;font-size:1.1rem}
@@ -709,6 +724,7 @@ function rulesHTML(){
   '<li><b>結算：</b>逐城由方塊最多者取得隱藏卡效果（無人派駐的城市無人取得）。金錢得面額；手槍永久移除自己 1 大方塊；驅逐把驅逐標記放到該城（每人／隊 1 個，再取得會移動，持續到遊戲結束）之後不可在該城派人；火拚得 $4 且該城每種有方塊的顏色各永久移除 1 大方塊（含自己）；醫院 1 大方塊下回合不可用、之後回收；監獄 1 大方塊接下來兩回合不可用、之後回收；竊盜失去 $2（分數可低於 0）。</li>'+
   '<li><b>芝加哥：</b>起始在第一座城市之後，每回合結束向後移 1 格。控制者得獎金＝芝加哥前方每座城市最後公開卡金錢面額總和的一半（向下取整），事件卡與無公開卡算 0。</li>'+
   '<li><b>回收與新回合：</b>大方塊結算後回收（永久移除、住院、坐牢者除外）；小方塊用過永久移出、未用保留。城市卡收回重洗重發，起始玩家順時針傳，警察卡與驅逐標記保留。</li>'+
+  '<li><b>看牌顏色：</b>手牌整張是對應城市的顏色；城市組成標籤中，暗色＝那張在你手上、淡化打勾＝已公開、亮色＝未知（可能是隱藏卡、別人手牌或移出的牌）。公開卡用城市色實心，最後公開的一張有金框。</li>'+
   '<li><b>勝負：</b>最高金錢勝（6 人比隊伍總分）；同分比剩餘大方塊、再比小方塊，仍同分並列獲勝。</li>'+
   '</ul></details>';}
 function comboLabel(n,idx){
@@ -829,9 +845,31 @@ function uiStep(step){sendAction({type:"step",step:step});}
 function uiReady(){
   var me=client.view?playerById(client.view,client.mySeatId):null;
   sendAction({type:"ready",ready:!(me&&me.ready)});}
-function chipHTML(val,cls){
-  return '<span class="chip '+(isMoney(val)?"money":"event")+(cls?" "+cls:"")+'">'+
-    cardLabel(val)+'</span>';}
+function chipHTML(val,cls,style,prefix,title){
+  return '<span class="chip '+(isMoney(val)?"money":"event")+(cls?" "+cls:"")+'"'+
+    (style?' style="'+style+'"':"")+(title?' title="'+title+'"':"")+'>'+
+    (prefix||"")+cardLabel(val)+'</span>';}
+function compHTML(v,key){
+  var held={},pub={},hiddenLeft=(v.hidden&&v.hidden[key]!==undefined)?1:0;
+  (v.myHand||[]).forEach(function(c){
+    if(String(c.city)===String(key))held[String(c.val)]=(held[String(c.val)]||0)+1;});
+  (v.public[key]||[]).forEach(function(val){
+    pub[String(val)]=(pub[String(val)]||0)+1;});
+  return CITIES[key].cards.map(function(val){
+    var k=String(val);
+    if(held[k]>0){held[k]--;return chipHTML(val,"held","","","這張在你手上");}
+    if(pub[k]>0){pub[k]--;return chipHTML(val,"shown","","✓ ","已公開，不是隱藏卡");}
+    if(hiddenLeft>0&&String(v.hidden[key])===k){hiddenLeft--;
+      return chipHTML(val,"hiddenrevealed","","★ ","這張是隱藏卡");}
+    return chipHTML(val,"","","","未知：可能是隱藏卡、別人手牌或移出的牌");
+  }).join("");}
+function legendHTML(){
+  return '<div class="legend" aria-label="牌面標記圖例">'+
+    '<span class="item"><span class="chip held">$2</span>暗色＝在我手上</span>'+
+    '<span class="item"><span class="chip shown">✓ $2</span>淡化打勾＝已公開</span>'+
+    '<span class="item"><span class="chip money">$2</span>亮色＝未知（隱藏卡／別人手牌／移出）</span>'+
+    '<span class="item"><span class="chip pub top" style="background:#ad1457;border-color:#ad1457">$2</span>公開卡＝城市色，金框＝最後公開</span>'+
+    '</div>';}
 function squaresHTML(g,big,small){
   var html="";
   for(var i=0;i<big;i++)html+='<span class="sq" style="background:'+GROUP_DEFS[g].css+'"></span>';
@@ -854,14 +892,16 @@ function cityCardHTML(v,key,myTurnPlace,me){
     html+='<span class="small muted" style="display:block;line-height:1.6">前方 '+v.chicagoPos+
       ' 座城市最後公開卡合計 $'+pool.sum+'，控制者得半額 <b>$'+pool.payout+'</b>（事件卡算 0）。</span>';
   }else{
-    html+='<span class="comp">'+CITIES[key].cards.map(function(c){return chipHTML(c);}).join("")+'</span>';
+    html+='<span class="comp">'+compHTML(v,key)+'</span>';
     html+='<span class="lbl" style="display:block">隱藏卡</span>';
-    if(v.hidden&&v.hidden[key]!==undefined)html+=chipHTML(v.hidden[key],"top");
+    if(v.hidden&&v.hidden[key]!==undefined)html+=chipHTML(v.hidden[key],"hiddenrevealed","","★ ");
     else html+='<span class="chip hiddenback">？ 蓋著</span>';
     var pub=v.public[key]||[];
     html+='<span class="lbl" style="display:block">公開卡（最右為最後公開）</span>';
     html+=pub.length?'<span class="comp">'+pub.map(function(c,i){
-      return chipHTML(c,i===pub.length-1?"top":"");}).join("")+'</span>':
+      return chipHTML(c,"pub"+(i===pub.length-1?" top":""),
+        "background:"+color+";border-color:"+color,"",
+        i===pub.length-1?"最後公開（影響芝加哥獎金）":"已公開");}).join("")+'</span>':
       '<span class="small muted">尚無</span>';
   }
   html+='<span class="lbl" style="display:block">派駐方塊'+
@@ -886,12 +926,15 @@ function cityCardHTML(v,key,myTurnPlace,me){
   html+='</span></'+tag+'>';
   return html;}
 function handCardHTML(card,idx,clickable){
-  var inner='<span class="ct" style="display:block">'+CITIES[card.city].name+'</span>'+
+  var money=isMoney(card.val);
+  var inner='<span class="ct"><span>'+CITIES[card.city].name+'</span>'+
+    '<span class="kind">'+(money?"金錢":"事件")+'</span></span>'+
     '<span class="vl" style="display:block">'+cardLabel(card.val)+'</span>';
-  var cls='handcard '+(isMoney(card.val)?"money":"event");
-  if(clickable)return '<button type="button" class="'+cls+'" onclick="uiReveal('+idx+')" '+
+  var cls='handcard '+(money?"money":"event");
+  var style=' style="--city:'+CITIES[card.city].color+'"';
+  if(clickable)return '<button type="button" class="'+cls+'"'+style+' onclick="uiReveal('+idx+')" '+
     'aria-label="公開 '+CITIES[card.city].name+' '+cardLabel(card.val)+'">'+inner+'</button>';
-  return '<div class="'+cls+'">'+inner+'</div>';}
+  return '<div class="'+cls+'"'+style+'>'+inner+'</div>';}
 function policeHTML(v){
   var html='<div class="police">';
   v.policeRevealed.forEach(function(c){
@@ -973,7 +1016,7 @@ function renderGame(v){
   }
   html+='</div>';
   if(client.error)html+='<div class="err">'+esc(client.error)+'</div>';
-  html+='<section class="card"><h2>城市列（芝加哥在第 '+(v.chicagoPos+1)+' 格）</h2>'+
+  html+='<section class="card"><h2>城市列（芝加哥在第 '+(v.chicagoPos+1)+' 格）</h2>'+legendHTML()+
     '<div class="city-grid">'+rowKeys(v).map(function(key){
       return cityCardHTML(v,key,myPlace,me);}).join("")+'</div></section>';
   if(v.phase==="resolve"||v.phase==="over"){
