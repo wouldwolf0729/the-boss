@@ -141,6 +141,125 @@ color:var(--ink);font-weight:900;font-size:1.1rem}
 .dialog{background:var(--panel);color:var(--ink);border-radius:18px;padding:22px;max-width:420px;width:100%;box-shadow:var(--shadow)}
 .dialog h3{font-size:1.25rem;margin-bottom:8px}.dialog p{line-height:1.7;color:var(--muted)}
 .dialog .row{margin-top:16px;justify-content:flex-end}
+.btn.mini{min-height:28px;padding:3px 9px;font-size:.78rem;border-radius:8px;flex:0 0 auto}
+.top-actions{margin-left:auto;display:flex;gap:6px;align-items:center;flex:0 0 auto}
+button.chip{cursor:pointer;font:inherit}
+button.chip:hover{box-shadow:0 0 0 2px var(--gold)}
+.handwrap{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.handwrap .info-btn{min-height:26px;padding:2px 8px;font-size:.76rem;border-radius:8px;
+border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;cursor:pointer}
+textarea.notebox{width:100%;min-height:64px;padding:10px 12px;border:1.5px solid var(--line);
+border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;resize:vertical}
+#toast{position:fixed;left:50%;transform:translateX(-50%);z-index:200;background:#191c24;color:#f2ead2;
+border:1px solid var(--gold);border-radius:999px;padding:9px 18px;font-weight:900;box-shadow:var(--shadow);
+bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:92vw;text-align:center}
+#toast[hidden]{display:none}
+.city .pick-btn{margin-top:9px;width:100%}
+@media(max-width:640px){
+ .wrap{padding:8px 8px 40px}
+ .card{padding:13px 12px;border-radius:14px}
+ .actionbar{padding:10px 11px;border-radius:14px}
+ .city-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+ .city-body{padding:8px 9px 10px}
+ .handcard{min-width:82px;padding:9px 9px}
+ .roomcode{font-size:1.12rem;letter-spacing:.22em}
+ .phase{font-size:1.08rem}
+ .player{padding:9px 10px}
+ .btn.big{padding:12px 18px}
+}
+@media(max-width:360px){.city-grid{grid-template-columns:1fr 1fr;gap:6px}
+ .chip{font-size:.72rem;padding:2px 5px}}
+@media(min-width:1024px){.wrap{max-width:1180px;padding:16px 20px 52px}
+ .city-grid{grid-template-columns:repeat(auto-fit,minmax(178px,1fr))}}
+/* SCOUT式牌桌（A左側玩家列型） */
+.table-top{position:sticky;top:0;z-index:60;margin-top:6px;border-radius:18px;color:#f2ead2;
+background:linear-gradient(160deg,#101218,#1d2029 55%,#3a2f14 135%);box-shadow:var(--shadow);
+padding:12px 14px;display:flex;gap:14px;align-items:flex-start}
+.round-box{flex:0 0 auto;text-align:center;background:rgba(0,0,0,.45);border:1.5px solid var(--gold);
+border-radius:14px;padding:7px 13px;line-height:1.15}
+.round-box .rb-label{font-size:.74rem;font-weight:900;letter-spacing:.2em;color:#d8d2bd}
+.round-box .rb-num{font-size:1.55rem;font-weight:900;color:#fff}
+.round-box .rb-num small{font-size:.85rem;color:#e8c95c}
+.table-top .tt-main{flex:1 1 auto;min-width:0}
+.table-top .tt-phase{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.28rem;color:#e8c95c}
+.table-top .tt-instr{line-height:1.6;color:#f2ead2;margin-top:2px}
+.table-top .tt-room{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:7px;
+font-size:.84rem;font-weight:700;color:#d8d2bd}
+.table-top .roomcode{color:#e8c95c;font-size:1.05rem}
+.table-top .btn.mini{background:rgba(255,255,255,.1);color:#f2ead2;border-color:rgba(232,201,92,.65)}
+.table-top .btn.mini.danger{color:#ffb4ab;border-color:rgba(255,180,171,.7)}
+.table-grid{display:grid;grid-template-columns:238px minmax(0,1fr) 238px;gap:14px;
+margin-top:14px;align-items:start}
+.players-col{display:flex;flex-direction:column;gap:10px}
+.p-row{display:flex;gap:9px;align-items:flex-start;background:var(--panel);
+border:1.5px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+.p-row.turn{box-shadow:0 0 0 3px var(--gold)}
+.p-row.me .p-name{color:var(--accent-d)}
+.avatar{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;
+box-shadow:0 1px 5px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;
+font-weight:900;font-size:1.15rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.p-main{flex:1 1 auto;min-width:0}
+.score-pill{display:inline-flex;gap:7px;align-items:center;background:#14161d;color:#fff;
+border-radius:999px;padding:4px 13px;font-weight:900;font-size:.98rem}
+.score-pill .gold{color:#e8c95c}
+.p-name{font-weight:900;margin-top:5px;overflow-wrap:anywhere}
+.p-sub{color:var(--muted);font-size:.8rem;line-height:1.55;margin-top:1px}
+.cardbacks{display:flex;gap:2px;margin-top:5px}
+.cardback{width:15px;height:22px;border-radius:3px;border:1.5px solid #e8c95c;
+background:repeating-linear-gradient(45deg,#23262f 0 5px,#313645 5px 10px)}
+.center-col{min-width:0}
+.msg-bubble{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);
+border-radius:999px;padding:11px 20px;text-align:center;font-weight:900;line-height:1.55;
+box-shadow:var(--shadow);margin-bottom:12px}
+.center-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+box-shadow:var(--shadow);padding:14px;margin-top:12px}
+.center-card>h2{font-size:1.08rem;margin-bottom:6px}
+.actions-col{display:flex;flex-direction:column;gap:11px;position:sticky;top:118px}
+.action-pill{width:100%;display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer;
+border-radius:999px;padding:15px 19px;border:2px solid var(--gold);
+background:#fff8e1;color:#3a2c05;box-shadow:var(--shadow);min-height:64px}
+@media(prefers-color-scheme:dark){.action-pill{background:#2a2513;color:#f2ead2}}
+.action-pill.primary{background:linear-gradient(150deg,#f6d365,#c9a227);color:#2c2103;border-color:#a8861b}
+.action-pill:disabled{opacity:.55;cursor:not-allowed}
+.action-pill .ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#191c24;
+color:#e8c95c;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem}
+.action-pill .at{font-weight:900;font-size:1.06rem;line-height:1.3}
+.action-pill .ad{font-size:.82rem;line-height:1.45;opacity:.85}
+.cube-panel{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;
+padding:13px;box-shadow:var(--shadow)}
+.cube-panel .controls{margin-top:8px}
+.hand-panel{scroll-margin-top:150px;margin-top:14px;border-radius:18px;color:#f2ead2;padding:16px 18px 18px;
+background:linear-gradient(165deg,#171a22,#2a2110 140%);box-shadow:var(--shadow)}
+.hand-panel h2{color:#e8c95c;font-size:1.12rem}
+.hand-panel .note{color:#d8d2bd}
+.hand-panel .hand{gap:11px}
+.hand-panel .handcard{min-width:116px;min-height:148px;padding:13px 12px;border-radius:15px}
+.hand-panel .handcard .vl{font-size:1.9rem;margin-top:16px}
+.hand-panel .info-btn{background:rgba(255,255,255,.12);color:#f2ead2;border-color:rgba(232,201,92,.6)}
+@media(max-width:980px){
+ .table-grid{grid-template-columns:1fr;gap:11px}
+ .players-col{display:grid;grid-template-columns:1fr 1fr;gap:9px;order:1}
+ .actions-col{position:static;flex-direction:row;flex-wrap:wrap;order:2}
+ .actions-col>*{flex:1 1 200px}
+ .center-col{order:3}
+}
+@media(max-width:640px){
+ .table-top{padding:10px 11px;gap:10px;flex-wrap:wrap}
+ .table-top .tt-main{flex:1 1 100%;order:3}
+ .table-top .top-actions{margin-left:auto}
+ .round-box{padding:6px 10px}.round-box .rb-num{font-size:1.3rem}
+ .table-top .tt-phase{font-size:1.1rem}
+ .players-col{grid-template-columns:1fr 1fr}
+ .avatar{width:38px;height:38px;font-size:1rem}
+ .p-row{padding:8px}
+ .score-pill{font-size:.88rem;padding:3px 10px}
+ .hand-panel{padding:13px 12px 15px}
+ .hand-panel .handcard{min-width:96px;min-height:128px}
+ .hand-panel .handcard .vl{font-size:1.6rem}
+ .msg-bubble{border-radius:20px;padding:10px 14px}
+ .hand-panel,.actions-col{scroll-margin-top:215px}
+}
+@media(max-width:340px){.players-col{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -154,15 +273,22 @@ color:var(--ink);font-weight:900;font-size:1.1rem}
     </div>
   </div>
 </div>
+<div class="overlay" id="infoOverlay" hidden>
+  <div class="dialog" role="dialog" aria-labelledby="infoTitle">
+    <h3 id="infoTitle"></h3><p id="infoText"></p>
+    <div class="row"><button type="button" class="btn primary" onclick="uiInfoClose()">知道了</button></div>
+  </div>
+</div>
+<div id="toast" hidden></div>
 <script>
 "use strict";
 var CITIES={
  1:{name:"紐約",color:"#1565c0",cards:[0,1,2,3]},
- 2:{name:"波士頓",color:"#00897b",cards:[3,3,"hospital","jail"]},
+ 2:{name:"波士頓",color:"#00695c",cards:[3,3,"hospital","jail"]},
  3:{name:"底特律",color:"#7b1fa2",cards:[1,2,3,4,"gun"]},
- 4:{name:"堪薩斯市",color:"#ef6c00",cards:[2,3,"gun"]},
+ 4:{name:"堪薩斯市",color:"#bf360c",cards:[2,3,"gun"]},
  5:{name:"辛辛那提",color:"#ad1457",cards:[1,2,3,"exile"]},
- 6:{name:"孟菲斯",color:"#2e7d32",cards:[1,2,3,"hospital"]},
+ 6:{name:"孟菲斯",color:"#1b5e20",cards:[1,2,3,"hospital"]},
  7:{name:"費城",color:"#4527a0",cards:[3,"jail","gun"]},
  8:{name:"聖路易",color:"#6d4c41",cards:[1,2,4,"brawl","theft"]}};
 var EVENTS={gun:"手槍",exile:"驅逐",brawl:"火拚",hospital:"醫院",jail:"監獄",theft:"竊盜"};
@@ -180,6 +306,19 @@ var BOT_LEVEL_NOTES=[
  "會評估城市收益與芝加哥獎金，帶一點隨機性。",
  "評估城市期望收益與事件風險，保留小方塊用在關鍵城市。",
  "精算隱藏卡期望值、芝加哥半額與警察卡結束時機，並針對領先者搶城。"];
+var BOT_SPEEDS=["慢","中","快"];
+var BOT_SPEED_FACTORS=[2,1,0.4];
+var EVENT_INFO={
+ gun:"事件卡・手槍：結算時控制該城的一方永久移除 1 個大方塊（之後每回合都少一個）。",
+ exile:"事件卡・驅逐：結算時控制該城的一方把驅逐標記放到該城，之後不能在該城派人；每方只有 1 個標記，再取得會移動。",
+ brawl:"事件卡・火拚：結算時控制該城的一方得 $4，但該城每種有方塊的顏色各永久移除 1 個大方塊（含自己）。",
+ hospital:"事件卡・醫院：結算時控制該城的一方 1 個大方塊下回合住院不可用，之後回收。",
+ jail:"事件卡・監獄：結算時控制該城的一方 1 個大方塊接下來兩回合坐牢不可用，之後回收。",
+ theft:"事件卡・竊盜：結算時控制該城的一方被偷 $2（分數可低於 0）。"};
+function cardInfoText(city,val){
+ if(city==="chi")return "芝加哥是獎金城市，沒有隱藏卡。結算時控制者得獎金＝芝加哥前方每座城市最後公開卡金錢面額總和的一半（向下取整），事件卡與無公開卡算 0。須先在其他城市有你的方塊才能派人進芝加哥。";
+ if(isMoney(val))return CITIES[city].name+"金錢卡 $"+val+"：若它是該城隱藏卡，結算時控制該城的一方得 $"+val+"。公開在城市下方時不直接給獎勵，只提供資訊；若是芝加哥前方城市的最後公開卡，會計入芝加哥獎金。";
+ return CITIES[city].name+"・"+(EVENT_INFO[val]||"事件卡。");}
 var PEER_PREFIX="hei-bang-lao-da-";
 function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -193,8 +332,11 @@ function numGroups(G){return G.settings.playerCount===6?3:G.settings.playerCount
 
 var client={mode:null,myName:"",code:"",peer:null,hostConn:null,conns:{},mySeatId:null,
   view:null,error:"",joining:false,creating:false,solo:false,
-  home:{count:4,name:"",code:"",botLevel:1},
-  ui:{selKey:null,selBig:1,selSmall:0,turnKey:"",scrollKey:""}};
+  snapshot:null,lastSeen:{},lastHostMsg:0,visibleSince:Date.now(),
+  migrating:false,reconnectTimer:null,leaving:false,claimAttempts:0,
+  migrationStage:0,reconnectFails:0,
+  home:{count:4,name:"",code:"",botLevel:1,botSpeed:1},
+  ui:{selKey:null,selBig:1,selSmall:0,turnKey:"",scrollKey:"",note:"",gameId:null}};
 var host=null,botTimer=null,countdownTimer=null,resolveTimer=null,botToken=0;
 function log(G,msg){G.log.unshift(msg);if(G.log.length>90)G.log.length=90;}
 function playerById(G,id){for(var i=0;i<G.players.length;i++)if(G.players[i].seatId===id)return G.players[i];return null;}
@@ -257,10 +399,11 @@ function minNeed(G,p,key){
 /* ---------- 房主端 ---------- */
 function newHostState(settings){
   return {phase:"lobby",step:"settings",settings:settings,players:[],groupScore:[],
+    hostSeatId:"s1",gameId:0,
     exile:{},round:0,cycle:0,handSize:5,cities:[],chicagoPos:1,hidden:{},public:{},
     placed:{},resolvePlaced:null,policeDeck:[],policeRevealed:[],finalRound:false,
     startSeatIdx:0,turnOrder:[],turnIdx:0,turnStep:"reveal",resolveResults:[],
-    winners:null,countdown:null,log:[]};}
+    winners:null,countdown:null,log:[],notice:""};}
 function makePlayer(seatId,name,isBot){
   return {seatId:seatId,name:name,isBot:!!isBot,connected:!isBot,ready:!!isBot,
     group:0,bigTotal:6,smallTotal:3,hand:[],out:[]};}
@@ -272,12 +415,18 @@ function normalizeSettings(G,s){
   s.combo=clamp(Math.round(s.combo)||0,0,COMBOS[s.playerCount].length-1);
   s.botLevel=(s.botLevel===undefined||s.botLevel===null||isNaN(+s.botLevel))?
     1:clamp(Math.round(+s.botLevel),0,3);
+  s.botSpeed=(s.botSpeed===undefined||s.botSpeed===null||isNaN(+s.botSpeed))?
+    1:clamp(Math.round(+s.botSpeed),0,2);
   return s;}
+function botSpeed(G){
+  var sp=G&&G.settings?G.settings.botSpeed:1;
+  return (sp===undefined||sp===null||isNaN(+sp))?1:clamp(Math.round(+sp),0,2);}
 function hostCreateRoom(name,settings,solo){
   if(!solo&&typeof Peer==="undefined"){
     client.error="建立房間失敗：連線元件載入失敗，請檢查網路後重新整理再試（快速單人測試仍可遊玩）。";
     render();return;}
   client.mode="host";client.myName=name;client.error="";client.solo=!!solo;
+  client.snapshot=null;client.migrating=false;client.leaving=false;client.lastSeen={};
   host=newHostState(normalizeSettings(null,settings));
   host.players.push(makePlayer("s1",name,false));
   client.mySeatId="s1";log(host,name+" 建立了房間。");
@@ -319,21 +468,35 @@ function tryOpenPeer(attempt){
 function hostOnConnection(conn){
   conn.on("data",function(data){
     if(!data||!host)return;
+    if(conn._seatId)client.lastSeen[conn._seatId]=Date.now();
     if(data.t==="join")hostHandleJoin(conn,data);
+    else if(data.t==="ping"){try{conn.send({t:"pong"});}catch(e){}}
+    else if(data.t==="sync"&&conn._seatId){
+      try{conn.send({t:"state",view:viewFor(conn._seatId)});
+        if(conn._seatId===hostSuccessorSeatId())
+          conn.send({t:"snapshot",state:JSON.parse(JSON.stringify(host))});}catch(e){}}
     else if(data.t==="act"&&conn._seatId)hostHandleAction(conn._seatId,data.action||{});});
-  conn.on("close",function(){if(conn._seatId)hostHandleDisconnect(conn._seatId,conn);});
-  conn.on("error",function(){if(conn._seatId)hostHandleDisconnect(conn._seatId,conn);});}
+  /* 背景/切分頁不算斷線：連線關閉先給寬限期，期間同名重連即取消託管判定 */
+  conn.on("close",function(){if(conn._seatId)scheduleDisconnectCheck(conn._seatId,conn);});
+  conn.on("error",function(){if(conn._seatId)scheduleDisconnectCheck(conn._seatId,conn);});}
+function scheduleDisconnectCheck(seatId,conn){
+  setTimeout(function(){
+    if(!host||client.mode!=="host")return;
+    if(client.conns[seatId]&&client.conns[seatId]!==conn)return; /* 已重連 */
+    if(conn.open)return; /* 連線其實還在（背景節流誤報） */
+    hostHandleDisconnect(seatId,conn);},30000);}
 function hostHandleJoin(conn,data){
   var G=host,name=String(data.name||"").trim().slice(0,12)||"玩家",existing=null;
   G.players.forEach(function(p){if(!p.isBot&&!p.connected&&p.name===name)existing=p;});
   if(existing){
     existing.connected=true;conn._seatId=existing.seatId;client.conns[existing.seatId]=conn;
+    client.lastSeen[existing.seatId]=Date.now();
     log(G,name+" 重新連線。");broadcast();scheduleBots();return;}
   if(G.phase!=="lobby"){conn.send({t:"reject",msg:"對局已經開始，無法加入。請等下一局或請房主中止對局。"});return;}
   if(humans(G).length>=humanSlots(G)){conn.send({t:"reject",msg:"房間真人座位已滿（房主設定 "+humanSlots(G)+" 位真人）。"});return;}
   var seatId="s"+(G.players.length+1)+"-"+Math.floor(Math.random()*9999);
   var p=makePlayer(seatId,name,false);G.players.push(p);
-  conn._seatId=seatId;client.conns[seatId]=conn;
+  conn._seatId=seatId;client.conns[seatId]=conn;client.lastSeen[seatId]=Date.now();
   log(G,name+" 加入了房間。");cancelCountdown();broadcast();}
 function hostHandleDisconnect(seatId,conn){
   if(!host)return;var p=playerById(host,seatId);if(!p)return;
@@ -345,7 +508,8 @@ function hostHandleDisconnect(seatId,conn){
 function viewFor(seatId){
   var G=host,me=playerById(G,seatId);
   var showHidden=(G.phase==="resolve"||G.phase==="over");
-  return {phase:G.phase,step:G.step,settings:G.settings,
+  return {phase:G.phase,step:G.step,settings:G.settings,hostSeatId:G.hostSeatId||"s1",
+    gameId:G.gameId||0,notice:G.notice||"",
     players:G.players.map(function(p){return {seatId:p.seatId,name:p.name,isBot:p.isBot,
       connected:p.connected,ready:p.ready,group:p.group,bigTotal:p.bigTotal,
       smallTotal:p.smallTotal,out:p.out,handCount:p.hand.length};}),
@@ -358,11 +522,24 @@ function viewFor(seatId){
     turnIdx:G.turnIdx,turnStep:G.turnStep,resolveResults:G.resolveResults,
     winners:G.winners,countdown:G.countdown,log:G.log,
     mySeatId:seatId,myHand:me?me.hand:[]};}
+function hostSuccessorSeatId(){
+  if(!host)return null;
+  for(var i=0;i<host.players.length;i++){
+    var pl=host.players[i];
+    if(!pl.isBot&&pl.seatId!==(host.hostSeatId||"s1")&&pl.connected)
+      return pl.seatId;}
+  return null;}
 function broadcast(){
-  if(!host)return;
+  if(!host)return;var G=host;
   client.view=viewFor(client.mySeatId);
+  var snap=null;
+  try{snap=JSON.parse(JSON.stringify(G));}catch(e){}
+  var succId=hostSuccessorSeatId();
   Object.keys(client.conns).forEach(function(seatId){
-    try{client.conns[seatId].send({t:"state",view:viewFor(seatId)});}catch(e){}});
+    try{client.conns[seatId].send({t:"state",view:viewFor(seatId)});
+      /* 完整快照只給接手者，避免其他客人讀到隱藏資訊 */
+      if(snap&&seatId===succId)
+        client.conns[seatId].send({t:"snapshot",state:snap});}catch(e){}});
   render();}
 function resetReady(G){G.players.forEach(function(p){if(!p.isBot)p.ready=false;});cancelCountdown();}
 function cancelCountdown(){
@@ -381,12 +558,13 @@ function maybeCountdown(){
       else broadcast();},1000);}
   else if(!ok&&countdownTimer){cancelCountdown();broadcast();}}
 function startGame(){
-  var G=host;cancelCountdown();
+  var G=host;cancelCountdown();G.gameId=(G.gameId||0)+1;G.notice="";
   G.players=G.players.filter(function(p){return !p.isBot;});
   var usedNames={};G.players.forEach(function(p){usedNames[p.name]=true;});
   var names=BOT_NAMES.filter(function(n){return !usedNames[n];});
   for(var i=0;i<G.settings.botCount;i++)
-    G.players.push(makePlayer("bot"+(i+1),names[i%BOT_NAMES.length]||("機器人"+(i+1)),true));
+    G.players.push(makePlayer("bot"+(i+1),
+      (names.length?names[i%names.length]:("機器人"+(i+1))),true));
   var n=G.settings.playerCount,six=n===6;
   G.players.forEach(function(p,idx){
     p.group=six?(idx%3):idx;
@@ -562,12 +740,12 @@ function backToLobby(){
   if(resolveTimer){clearTimeout(resolveTimer);resolveTimer=null;}
   cancelCountdown();
   G.players=G.players.filter(function(p){return !p.isBot;});
-  G.phase="lobby";G.step="settings";G.round=0;G.winners=null;G.resolveResults=[];
+  G.phase="lobby";G.step="settings";G.round=0;G.winners=null;G.resolveResults=[];G.notice="";
   G.players.forEach(function(p){p.ready=false;p.hand=[];p.out=[];});
   log(G,"回到準備室。");broadcast();}
 function hostHandleAction(seatId,a){
   var G=host,p=playerById(G,seatId);if(!p)return;
-  var isHost=seatId==="s1";
+  var isHost=seatId===(G.hostSeatId||"s1");
   switch(a.type){
     case "settings":
       if(!isHost||G.phase!=="lobby")return;
@@ -848,47 +1026,297 @@ function scheduleBots(){
     if(!cur||cur.seatId!==p.seatId||!botLike(cur))return;
     if(G.turnStep==="reveal"){
       if(cur.hand.length)doReveal(cur.seatId,botRevealChoice(G,cur));
+      else{G.turnStep="place";broadcast();scheduleBots();}
     }else{
       var choice=botPlaceChoice(G,cur);
       if(choice)doPlace(cur.seatId,choice.key,choice.big,choice.small);
-      else doSkip(cur.seatId);}},1000+Math.random()*700);}
+      else doSkip(cur.seatId);}},
+    (1000+Math.random()*700)*BOT_SPEED_FACTORS[botSpeed(G)]);}
 
-/* ---------- 加入 / 離開 ---------- */
-function joinRoom(name,code){
-  if(typeof Peer==="undefined"){client.error="連線元件載入失敗，請檢查網路後重新整理。";render();return;}
-  client.mode="guest";client.myName=name;client.code=code;client.error="";client.joining=true;render();
-  var peer=new Peer();client.peer=peer;
+/* ---------- 安全：驗證對方傳來的狀態（白名單） ---------- */
+function validCardVal(v){
+  return (typeof v==="number"&&isFinite(v)&&v>=0&&v<=9)||
+    (typeof v==="string"&&!!EVENTS[v]);}
+function validCityKey(k){return k==="chi"||!!CITIES[k];}
+function sanitizeCardList(list){
+  if(!Array.isArray(list))return [];
+  return list.filter(function(c){
+    return c&&CITIES[c.city]&&validCardVal(c.val);})
+    .map(function(c){return {city:+c.city,val:c.val};});}
+function sanitizeCityCards(obj){
+  var out={};if(!obj||typeof obj!=="object")return out;
+  Object.keys(obj).forEach(function(k){
+    if(!CITIES[k])return;
+    if(Array.isArray(obj[k]))out[k]=obj[k].filter(validCardVal);
+    else if(validCardVal(obj[k]))out[k]=obj[k];});
+  return out;}
+function sanitizePlayers(list){
+  if(!Array.isArray(list))return [];
+  return list.slice(0,8).map(function(pl){
+    pl=pl||{};
+    return {seatId:String(pl.seatId||"").slice(0,24),
+      name:String(pl.name||"玩家").slice(0,12),
+      isBot:!!pl.isBot,connected:!!pl.connected,ready:!!pl.ready,
+      group:clamp(Math.round(pl.group)||0,0,4),
+      bigTotal:clamp(Math.round(pl.bigTotal)||0,0,12),
+      smallTotal:clamp(Math.round(pl.smallTotal)||0,0,12),
+      handCount:clamp(Math.round(pl.handCount)||0,0,12),
+      hand:sanitizeCardList(pl.hand),
+      out:Array.isArray(pl.out)?pl.out.filter(function(o){
+        return o&&(o.kind==="hospital"||o.kind==="jail");})
+        .map(function(o){return {kind:o.kind,
+          until:clamp(Math.round(o.until)||0,0,99)};}):[]};});}
+function sanitizeSettings(st){
+  st=st||{};
+  return normalizeSettings(null,{playerCount:st.playerCount,
+    botCount:st.botCount,combo:st.combo,botLevel:st.botLevel,
+    botSpeed:st.botSpeed});}
+function sanitizeView(v){
+  if(!v||typeof v!=="object"||!Array.isArray(v.players))return null;
+  v.settings=sanitizeSettings(v.settings);
+  v.players=sanitizePlayers(v.players);
+  v.cities=Array.isArray(v.cities)?v.cities.filter(function(c){return !!CITIES[c];})
+    .map(function(c){return +c;}):[];
+  v.public=sanitizeCityCards(v.public);
+  v.hidden=v.hidden?sanitizeCityCards(v.hidden):null;
+  v.myHand=sanitizeCardList(v.myHand);
+  v.policeRevealed=Array.isArray(v.policeRevealed)?
+    v.policeRevealed.filter(function(c){
+      return c==="gold"||c==="silver"||c==="wild";}):[];
+  v.policeLeft=clamp(Math.round(v.policeLeft)||0,0,5);
+  v.groupScore=Array.isArray(v.groupScore)?
+    v.groupScore.slice(0,5).map(function(n){return Math.round(+n)||0;}):[];
+  v.log=Array.isArray(v.log)?v.log.slice(0,90).map(function(m){
+    return String(m).slice(0,300);}):[];
+  v.resolveResults=Array.isArray(v.resolveResults)?
+    v.resolveResults.slice(0,12).map(function(r){
+      return {key:validCityKey(r&&r.key)?r.key:"chi",
+        text:String((r&&r.text)||"").slice(0,400)};}):[];
+  v.notice=String(v.notice||"").slice(0,200);
+  v.hostSeatId=String(v.hostSeatId||"s1").slice(0,24);
+  v.mySeatId=String(v.mySeatId||"").slice(0,24);
+  ["round","cycle","handSize","chicagoPos","turnIdx","startSeatIdx","gameId"]
+    .forEach(function(k){v[k]=clamp(Math.round(v[k])||0,0,999);});
+  if(["lobby","play","resolve","over"].indexOf(v.phase)<0)v.phase="lobby";
+  if(["reveal","place"].indexOf(v.turnStep)<0)v.turnStep="reveal";
+  v.turnOrder=Array.isArray(v.turnOrder)?
+    v.turnOrder.map(function(id){return String(id).slice(0,24);}):[];
+  var exile={};
+  if(v.exile&&typeof v.exile==="object")
+    Object.keys(v.exile).forEach(function(g){
+      if(CITIES[v.exile[g]])exile[clamp(Math.round(g)||0,0,4)]=+v.exile[g];});
+  v.exile=exile;
+  var placed={};
+  if(v.placed&&typeof v.placed==="object")
+    Object.keys(v.placed).forEach(function(k){
+      if(!validCityKey(k))return;placed[k]={};
+      var m=v.placed[k]||{};
+      Object.keys(m).forEach(function(seat){
+        var q=m[seat]||{};
+        placed[k][String(seat).slice(0,24)]={
+          big:clamp(Math.round(q.big)||0,0,12),
+          small:clamp(Math.round(q.small)||0,0,12)};});});
+  v.placed=placed;
+  v.winners=Array.isArray(v.winners)?
+    v.winners.map(function(g){return clamp(Math.round(g)||0,0,4);}):null;
+  v.finalRound=!!v.finalRound;
+  v.countdown=(v.countdown===null||v.countdown===undefined)?null:
+    clamp(Math.round(v.countdown)||0,0,9);
+  v.step=v.step==="ready"?"ready":"settings";
+  return v;}
+function sanitizeSnapshot(st){
+  if(!st||typeof st!=="object"||!Array.isArray(st.players))return null;
+  var v=sanitizeView(JSON.parse(JSON.stringify(st)));
+  if(!v)return null;
+  st.settings=v.settings;st.players=v.players;st.cities=v.cities;
+  st.public=v.public;st.hidden=v.hidden||{};st.policeRevealed=v.policeRevealed;
+  st.groupScore=v.groupScore;st.log=v.log;st.resolveResults=v.resolveResults;
+  st.exile=v.exile;st.placed=v.placed;st.winners=v.winners;
+  st.phase=v.phase;st.turnStep=v.turnStep;st.turnOrder=v.turnOrder;
+  st.round=v.round;st.cycle=v.cycle;st.handSize=v.handSize;
+  st.chicagoPos=v.chicagoPos;st.turnIdx=v.turnIdx;
+  st.startSeatIdx=v.startSeatIdx;st.gameId=v.gameId;
+  st.finalRound=v.finalRound;st.notice=v.notice;st.step=v.step;
+  st.hostSeatId=v.hostSeatId;
+  st.policeDeck=Array.isArray(st.policeDeck)?
+    st.policeDeck.filter(function(c){
+      return c==="gold"||c==="silver"||c==="wild";}):[];
+  st.resolvePlaced=null;st.countdown=null;
+  return st;}
+
+/* ---------- 加入 / 離開 / 房主接手 ---------- */
+function connectToHost(isReconnect){
+  var code=client.code,name=client.myName;
+  var peer;
+  try{peer=new Peer();}catch(e){
+    if(isReconnect){guestReconnectFailed();return;}
+    client.error="連線元件載入失敗，請檢查網路後重新整理。";leaveToHome(true);render();return;}
+  client.peer=peer;
   var settled=false;
   peer.on("open",function(){
+    if(client.peer!==peer)return;
     var conn=peer.connect(PEER_PREFIX+code.toLowerCase(),{reliable:true});
     client.hostConn=conn;
-    conn.on("open",function(){conn.send({t:"join",name:name});});
+    conn.on("open",function(){
+      client.lastHostMsg=Date.now();
+      try{conn.send({t:"join",name:name});}catch(e){}});
     conn.on("data",function(data){
-      if(!data)return;
-      if(data.t==="state"){settled=true;client.joining=false;client.view=data.view;
-        client.mySeatId=data.view.mySeatId;client.error="";render();}
-      else if(data.t==="reject"){client.error=data.msg;leaveToHome(true);render();}});
+      if(!data||client.peer!==peer)return;
+      client.lastHostMsg=Date.now();
+      if(data.t==="state"){
+        var cleanView=sanitizeView(data.view);if(!cleanView)return;
+        settled=true;client.joining=false;client.migrating=false;
+        client.migrationStage=0;client.reconnectFails=0;
+        client.view=cleanView;client.mySeatId=cleanView.mySeatId;client.error="";render();}
+      else if(data.t==="snapshot"){client.snapshot=sanitizeSnapshot(data.state);}
+      else if(data.t==="pong"){}
+      else if(data.t==="reject"&&!isReconnect){
+        client.error=data.msg;leaveToHome(true);render();}});
     conn.on("close",function(){
-      if(client.mode==="guest"){client.error="與房主的連線中斷。房主需保持頁面開啟；可用相同名字與房間碼重新加入。";
-        leaveToHome(true);render();}});
+      if(client.peer!==peer||client.mode!=="guest"||client.leaving)return;
+      startHostMigration();});
+    conn.on("error",function(){
+      if(client.peer!==peer||client.mode!=="guest"||client.leaving)return;
+      if(!settled&&!isReconnect){/* 交給逾時/peer error 處理 */}
+      else startHostMigration();});
     setTimeout(function(){
-      if(!settled&&client.mode==="guest"&&client.joining){
+      if(settled||client.peer!==peer||client.mode!=="guest")return;
+      if(isReconnect){guestReconnectFailed();}
+      else if(client.joining){
         client.error="找不到房間 "+code+"，請確認房間碼與房主頁面是否開啟。";
-        leaveToHome(true);render();}},12000);});
+        leaveToHome(true);render();}},isReconnect?6000:12000);});
   peer.on("error",function(err){
-    if(client.mode==="guest"){
-      client.error=(err&&err.type==="peer-unavailable")?
-        "找不到房間 "+code+"，請確認房間碼。":"連線發生問題（"+(err&&err.type||"未知")+"），請再試一次。";
-      leaveToHome(true);render();}});}
+    if(client.peer!==peer||client.mode!=="guest"||client.leaving)return;
+    if(isReconnect){guestReconnectFailed();return;}
+    client.error=(err&&err.type==="peer-unavailable")?
+      "找不到房間 "+code+"，請確認房間碼。":"連線發生問題（"+(err&&err.type||"未知")+"），請再試一次。";
+    leaveToHome(true);render();});}
+function joinRoom(name,code){
+  if(typeof Peer==="undefined"){client.error="連線元件載入失敗，請檢查網路後重新整理。";render();return;}
+  client.mode="guest";client.myName=name;client.code=code;client.error="";
+  client.joining=true;client.migrating=false;client.leaving=false;client.snapshot=null;
+  client.lastHostMsg=Date.now();render();
+  connectToHost(false);}
+function successorSeatId(){
+  var v=client.view;if(!v)return null;
+  var oldHost=v.hostSeatId||"s1";
+  for(var i=0;i<v.players.length;i++){
+    var p=v.players[i];
+    if(!p.isBot&&p.seatId!==oldHost&&(p.connected||p.seatId===client.mySeatId))
+      return p.seatId;}
+  return null;}
+function startHostMigration(){
+  if(client.mode!=="guest"||client.leaving||client.migrating)return;
+  if(!client.view){leaveToHome(true);render();return;}
+  /* 先靜默自動重連（多半只是切背景/短暫斷線）：保留遊戲畫面，不顯示被踢/退出 */
+  client.migrating=true;client.migrationStage=1;client.reconnectFails=0;
+  client.error=""; /* 靜默重連：保持原對局畫面，不顯示斷線狀態 */
+  render();
+  scheduleGuestReconnect();}
+function guestReconnectFailed(){
+  if(client.mode!=="guest"||client.leaving)return;
+  client.reconnectFails++;
+  if(client.migrationStage===1&&client.reconnectFails>=2)declareHostOffline();
+  else scheduleGuestReconnect();}
+function declareHostOffline(){
+  client.migrationStage=2;
+  var succ=successorSeatId();
+  var succPlayer=succ?playerById(client.view,succ):null;
+  client.error="房主已離線"+(succPlayer?"，由 "+succPlayer.name+" 接手主持，遊戲繼續…":"，正在重新連線…");
+  render();
+  if(succ&&succ===client.mySeatId){
+    client.claimAttempts=0;
+    setTimeout(function(){claimHost();},800);
+  }else scheduleGuestReconnect();}
+function scheduleGuestReconnect(){
+  if(client.mode!=="guest"||client.leaving)return;
+  if(client.reconnectTimer)clearTimeout(client.reconnectTimer);
+  client.reconnectTimer=setTimeout(function(){
+    if(client.mode!=="guest"||client.leaving)return;
+    if(client.peer){try{client.peer.destroy();}catch(e){}}
+    client.hostConn=null;
+    connectToHost(true);},3000);}
+function claimHost(){
+  if(client.mode!=="guest"||client.leaving)return;
+  if(!client.snapshot){
+    client.error="房主已離線，但本機沒有對局快照可接手。請等其他玩家接手後自動重新連線。";
+    client.migrating=false;scheduleGuestReconnect();render();return;}
+  if(typeof Peer==="undefined"){scheduleGuestReconnect();return;}
+  if(client.peer){try{client.peer.destroy();}catch(e){}}
+  client.hostConn=null;
+  var code=client.code,peer;
+  try{peer=new Peer(PEER_PREFIX+code.toLowerCase());}
+  catch(e){client.claimAttempts++;setTimeout(claimHost,3000);return;}
+  client.peer=peer;
+  peer.on("open",function(){
+    if(client.peer!==peer||client.mode!=="guest")return;
+    host=JSON.parse(JSON.stringify(client.snapshot));
+    var oldHostId=host.hostSeatId||"s1";
+    host.hostSeatId=client.mySeatId;
+    var me=null;
+    host.players.forEach(function(pl){
+      if(pl.seatId===client.mySeatId){pl.connected=true;me=pl;}
+      else if(!pl.isBot)pl.connected=false;});
+    client.mode="host";client.conns={};client.lastSeen={};
+    client.migrating=false;client.migrationStage=0;client.error="";
+    var oldName="房主";
+    host.players.forEach(function(pl){if(pl.seatId===oldHostId)oldName=pl.name;});
+    host.notice="房主 "+oldName+" 已離線，由 "+(me?me.name:client.myName)+" 接手主持，遊戲繼續。";
+    log(host,host.notice);
+    if(host.phase==="lobby")cancelCountdown();
+    broadcast();scheduleBots();maybeCountdown();});
+  peer.on("connection",function(conn){hostOnConnection(conn);});
+  peer.on("disconnected",function(){try{peer.reconnect();}catch(e){}});
+  peer.on("error",function(err){
+    if(client.peer!==peer||client.mode!=="guest"||client.leaving)return;
+    /* 舊房主的 ID 可能還沒釋放，稍等再試 */
+    client.claimAttempts++;
+    if(client.claimAttempts<=20){
+      try{peer.destroy();}catch(e){}
+      setTimeout(function(){if(client.mode==="guest"&&!client.leaving)claimHost();},3000);
+    }else{
+      client.error="接手房主失敗（房間碼連線未釋放），正在改以玩家身分重新連線…";
+      client.migrating=false;scheduleGuestReconnect();render();}});}
 function leaveToHome(keepError){
+  client.leaving=true;
+  if(client.reconnectTimer){clearTimeout(client.reconnectTimer);client.reconnectTimer=null;}
   if(client.peer){try{client.peer.destroy();}catch(e){}}
   client.mode=null;client.peer=null;client.hostConn=null;client.conns={};
-  client.view=null;client.mySeatId=null;client.joining=false;client.creating=false;client.solo=false;host=null;
+  client.view=null;client.mySeatId=null;client.joining=false;client.creating=false;
+  client.solo=false;client.snapshot=null;client.migrating=false;host=null;
+  client.ui.note="";client.ui.gameId=null;
   botToken++;
   if(botTimer){clearTimeout(botTimer);botTimer=null;}
   if(resolveTimer){clearTimeout(resolveTimer);resolveTimer=null;}
   cancelCountdown();
   if(!keepError)client.error="";}
+/* 心跳：背景節流容忍——只在前景且長時間無訊息、或連線確實關閉時才判定 */
+setInterval(function(){
+  var now=Date.now();
+  if(client.mode==="host"&&host&&!client.solo){
+    Object.keys(client.conns).forEach(function(seatId){
+      var conn=client.conns[seatId];
+      try{if(conn.open)conn.send({t:"ping"});}catch(e){}
+      var pl=playerById(host,seatId);
+      if(pl&&pl.connected&&!conn.open&&now-(client.lastSeen[seatId]||0)>30000)
+        hostHandleDisconnect(seatId,conn);});}
+  else if(client.mode==="guest"&&!client.leaving){
+    if(client.hostConn&&client.hostConn.open){
+      try{client.hostConn.send({t:"ping"});}catch(e){}}
+    if(client.view&&!client.migrating&&
+      typeof document!=="undefined"&&document.visibilityState==="visible"&&
+      now-client.lastHostMsg>45000&&now-client.visibleSince>45000)
+      startHostMigration();}},5000);
+if(typeof document!=="undefined"&&document.addEventListener){
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState!=="visible")return;
+    client.visibleSince=Date.now();client.lastHostMsg=Date.now();
+    if(client.mode==="guest"&&client.hostConn&&client.hostConn.open){
+      try{client.hostConn.send({t:"sync"});}catch(e){}}
+    else if(client.mode==="guest"&&client.view&&!client.leaving){
+      if(!client.migrating)startHostMigration();
+      else if(client.migrationStage===1)scheduleGuestReconnect();}
+    else if(client.mode==="host"&&host)broadcast();});}
 var confirmCb=null;
 function uiConfirm(title,text,okLabel,cb){
   document.getElementById("confirmTitle").textContent=title;
@@ -903,12 +1331,51 @@ function askLeave(){
   if(client.solo){uiConfirm("離開單人測試？","目前對局將結束，回到首頁。","確定離開",
     function(){leaveToHome();render();});return;}
   if(isHost&&v&&v.phase!=="lobby"){
-    uiConfirm("中止對局？","你是房主，中止後全員回到準備室，可重新設定再開局。","中止對局",
+    uiConfirm("中止遊戲？","你是房主，中止後全員回到準備室，可重新設定再開局。","中止遊戲",
       function(){sendAction({type:"abort"});});return;}
-  uiConfirm("離開房間？",isHost?"你是房主，離開後房間將關閉，其他玩家會斷線。":
+  uiConfirm("離開房間？",isHost?
+    "你是房主，離開後將由下一位真人玩家接手主持，房間與對局會繼續，其他玩家不用重新加入。":
     "離開後可用相同名字與房間碼重新加入（對局中由機器人託管）。","確定離開",function(){
+      client.leaving=true;
       if(!isHost)sendAction({type:"leave"});
       setTimeout(function(){leaveToHome();render();},isHost?0:150);});}
+var toastTimer=null;
+function showToast(msg){
+  var el=document.getElementById("toast");if(!el)return;
+  el.textContent=msg;el.hidden=false;
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){el.hidden=true;},2200);}
+function copyText(text,okMsg){
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+    document.body.removeChild(ta);
+    showToast(ok?okMsg:"複製失敗，請手動複製："+text);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){showToast(okMsg);},fallback);
+  }else fallback();}
+function uiCopyCode(){copyText(client.code,"已複製房間碼 "+client.code);}
+function uiCopyInvite(){
+  copyText("https://wouldwolf0729.github.io/the-boss/?room="+
+    encodeURIComponent(client.code),
+    "已複製邀請連結（房間碼 "+client.code+"）");}
+function copyBtnsHTML(){
+  if(client.solo)return "";
+  return '<button type="button" class="btn mini" onclick="uiCopyCode()">複製房間碼</button>'+
+    '<button type="button" class="btn mini" onclick="uiCopyInvite()">複製邀請連結</button>';}
+function uiCardInfo(city,val){
+  if(typeof val==="string"&&/^\d+$/.test(val))val=+val;
+  document.getElementById("infoTitle").textContent=
+    city==="chi"?"芝加哥":(CITIES[city].name+"・"+cardLabel(val));
+  document.getElementById("infoText").textContent=cardInfoText(city,val);
+  document.getElementById("infoOverlay").hidden=false;}
+function uiInfoText(title,text){
+  document.getElementById("infoTitle").textContent=title;
+  document.getElementById("infoText").textContent=text;
+  document.getElementById("infoOverlay").hidden=false;}
+function uiInfoClose(){document.getElementById("infoOverlay").hidden=true;}
 
 /* ---------- 畫面 ---------- */
 function bannerHTML(){
@@ -935,7 +1402,10 @@ function rulesHTML(){
   '<li><b>回收與新回合：</b>大方塊結算後回收（永久移除、住院、坐牢者除外）；小方塊用過永久移出、未用保留。城市卡收回重洗重發，起始玩家順時針傳，警察卡與驅逐標記保留。</li>'+
   '<li><b>看牌顏色：</b>手牌整張是對應城市的顏色；城市組成標籤中，暗色＝那張在你手上、淡化打勾＝已公開、亮色＝未知（可能是隱藏卡、別人手牌或移出的牌）。公開卡用城市色實心，最後公開的一張有金框。</li>'+
   '<li><b>勝負：</b>最高金錢勝（6 人比隊伍總分）；同分比剩餘大方塊、再比小方塊，仍同分並列獲勝。</li>'+
-  '<li><b>機器人難度：</b>簡單／中等／困難／專家四檔（預設中等），在快速單人或準備室由房主設定、全房共用。難度只影響機器人的決策品質，機器人只用自己的手牌與公開資訊判斷，不會偷看隱藏卡。</li>'+
+  '<li><b>機器人難度：</b>簡單／中等／困難／專家四檔（預設中等），在快速單人或準備室由房主設定、全房共用。難度只影響機器人的決策品質，機器人只用自己的手牌與公開資訊判斷，不會偷看隱藏卡。全真人對局不顯示機器人難度。</li>'+
+  '<li><b>機器人速度：</b>慢／中／快三檔（預設中），在快速單人或準備室設定，實際縮放機器人行動延遲。</li>'+
+  '<li><b>切換背景與房主接手：</b>遊玩中切到其他分頁或背景處理事情不會被判定斷線，回來會自動同步最新狀態。房主若離線，其他玩家不用退出，由最早加入的在線真人接手主持，遊戲繼續。</li>'+
+  '<li><b>看牌說明：</b>點城市組成標籤、公開卡或手牌下方的「說明」，可看該卡的技能／效果。</li>'+
   '</ul></details>';}
 function comboLabel(n,idx){
   return COMBOS[n][idx].map(function(c){return CITIES[c].name;}).join("、")+"＋芝加哥";}
@@ -962,6 +1432,8 @@ function renderHome(){
   html+=segHTML("機器人難度",BOT_LEVELS.map(function(name,i){
     return {value:i,label:name};}),h.botLevel,"uiHomeBotLevel",false);
   html+='<p class="note">'+BOT_LEVEL_NOTES[h.botLevel]+'</p>';
+  html+=segHTML("機器人出牌速度",BOT_SPEEDS.map(function(name,i){
+    return {value:i,label:name};}),h.botSpeed,"uiHomeBotSpeed",false);
   html+='<button type="button" class="btn primary home-btn" onclick="uiSolo()">開始單人測試</button>'+
     '<p class="note">6 人自動分 3 隊，你與一位機器人同隊。城市組合用預設第一組；多人房間可在準備室更改。</p></section></div>';
   html+='<section class="card">'+rulesHTML()+'</section>';
@@ -970,19 +1442,24 @@ function readName(){
   var el=document.getElementById("nameInput");
   var name=el?el.value.trim().slice(0,12):"";
   client.home.name=name;return name||"玩家";}
-function uiHomeCount(n){client.home.count=n;readName();renderHome();}
+function preserveHomeInputs(){
+  var codeEl=document.getElementById("codeInput");
+  if(codeEl)client.home.code=codeEl.value.trim().toUpperCase();
+  readName();}
+function uiHomeCount(n){client.home.count=n;preserveHomeInputs();renderHome();}
+function uiHomeBotSpeed(sp){client.home.botSpeed=clamp(Math.round(sp)||0,0,2);
+  preserveHomeInputs();renderHome();}
 function uiHomeBotLevel(lv){
   client.home.botLevel=clamp(Math.round(lv)||0,0,3);
-  var codeEl=document.getElementById("codeInput");
-  if(codeEl)client.home.code=codeEl.value;
-  readName();renderHome();}
+  preserveHomeInputs();renderHome();}
 function uiCreate(){
   if(client.creating||client.joining||client.mode)return;
-  hostCreateRoom(readName(),{playerCount:4,botCount:0,combo:0},false);}
+  hostCreateRoom(readName(),{playerCount:4,botCount:0,combo:0,
+    botLevel:client.home.botLevel,botSpeed:client.home.botSpeed},false);}
 function uiSolo(){
   var n=client.home.count;
   hostCreateRoom(readName(),{playerCount:n,botCount:n-1,combo:0,
-    botLevel:client.home.botLevel},true);}
+    botLevel:client.home.botLevel,botSpeed:client.home.botSpeed},true);}
 function uiJoin(){
   var el=document.getElementById("codeInput");
   var code=el?el.value.trim().toUpperCase():"";
@@ -1001,7 +1478,7 @@ function playerRowHTML(v,p,extra){
   var html='<div class="player'+(p.seatId===v.mySeatId?" me":"")+'">'+
     '<span class="dot" style="background:'+GROUP_DEFS[g].css+'"></span>'+
     '<div class="grow"><span class="nm">'+esc(p.name)+'</span>';
-  if(p.seatId==="s1")html+='<span class="badge">房主</span>';
+  if(p.seatId===(v.hostSeatId||"s1"))html+='<span class="badge">房主</span>';
   if(p.isBot)html+='<span class="badge">機器人・'+BOT_LEVELS[botLevel(v)]+'</span>';
   else if(!p.connected)html+='<span class="badge warn">斷線託管</span>';
   if(six)html+='<span class="badge">'+GROUP_DEFS[p.group].name+'</span>';
@@ -1010,14 +1487,15 @@ function playerRowHTML(v,p,extra){
 function renderLobby(v){
   var isHost=client.mode==="host",s=v.settings;
   var html='<div class="actionbar"><div class="roomline"><span>房間碼</span>'+
-    '<span class="roomcode">'+esc(client.code)+'</span>'+
+    '<span class="roomcode">'+esc(client.code)+'</span>'+copyBtnsHTML()+
     '<span>'+(isHost?"你是房主，把房間碼給朋友加入":"等待房主設定與開始")+'</span>'+
-    '<span class="grow"></span><button type="button" class="btn danger" onclick="askLeave()">離開房間</button></div>'+
+    '<span class="top-actions"><button type="button" class="btn mini danger" onclick="askLeave()">離開房間</button></span></div>'+
     '<div class="phase">'+(v.step==="settings"?"步驟一：房主設定":"步驟二：全員準備")+'</div></div>';
   if(client.creating)
     html+='<div class="notice">正在建立房間連線，房間碼 '+esc(client.code)+
       '…連線完成前朋友還無法加入，請稍候（可先調整下方設定）。</div>';
   if(client.error)html+='<div class="err">'+esc(client.error)+'</div>';
+  if(v.notice)html+='<div class="notice">'+esc(v.notice)+'</div>';
   html+='<div class="room-grid"><section class="card">';
   if(v.countdown!==null&&v.countdown!==undefined)
     html+='<div class="countdown">全員準備完成，'+v.countdown+' 秒後開局…</div>';
@@ -1027,9 +1505,12 @@ function renderLobby(v){
     html+=segHTML("總人數",counts,s.playerCount,"uiSetCount",!isHost);
     var bots=[];for(var b=0;b<s.playerCount;b++)bots.push({value:b,label:b+" 台"});
     html+=segHTML("機器人補位（真人座位 "+humanSlots(v)+" 位）",bots,s.botCount,"uiSetBots",!isHost);
-    html+=segHTML("機器人難度（全房共用）",BOT_LEVELS.map(function(name,i){
-      return {value:i,label:name};}),botLevel(v),"uiSetBotLevel",!isHost);
-    html+='<p class="note">'+BOT_LEVEL_NOTES[botLevel(v)]+'</p>';
+    if(s.botCount>0){
+      html+=segHTML("機器人難度（全房共用）",BOT_LEVELS.map(function(name,i){
+        return {value:i,label:name};}),botLevel(v),"uiSetBotLevel",!isHost);
+      html+='<p class="note">'+BOT_LEVEL_NOTES[botLevel(v)]+'</p>';
+      html+=segHTML("機器人出牌速度",BOT_SPEEDS.map(function(name,i){
+        return {value:i,label:name};}),botSpeed(v),"uiSetBotSpeed",!isHost);}
     html+='<label class="fld">城市組合</label><div class="seg" role="group" aria-label="城市組合">';
     COMBOS[s.playerCount].forEach(function(combo,i){
       html+='<button type="button" class="'+(i===s.combo?"on":"")+'" '+(isHost?"":"disabled")+
@@ -1047,7 +1528,8 @@ function renderLobby(v){
     }else html+='<p class="note">房主設定完成後會進入準備步驟。</p>';
   }else{
     html+='<h2>全員準備</h2><p class="instr">'+s.playerCount+' 人（真人 '+humanSlots(v)+
-      ' 位＋機器人 '+s.botCount+' 台，難度 '+BOT_LEVELS[botLevel(v)]+'），城市：'+
+      ' 位'+(s.botCount>0?'＋機器人 '+s.botCount+' 台，難度 '+BOT_LEVELS[botLevel(v)]+
+        '、速度 '+BOT_SPEEDS[botSpeed(v)]:'，全真人')+'），城市：'+
       comboLabel(s.playerCount,s.combo)+'。'+
       '真人到齊並全員按下準備後，倒數 3 秒開局。</p>';
     var me=playerById(v,v.mySeatId);
@@ -1072,15 +1554,21 @@ function renderLobby(v){
 function uiSetCount(n){sendAction({type:"settings",settings:{playerCount:n}});}
 function uiSetBots(n){sendAction({type:"settings",settings:{botCount:n}});}
 function uiSetBotLevel(lv){sendAction({type:"settings",settings:{botLevel:lv}});}
+function uiSetBotSpeed(sp){sendAction({type:"settings",settings:{botSpeed:sp}});}
 function uiSetCombo(i){sendAction({type:"settings",settings:{combo:i}});}
 function uiStep(step){sendAction({type:"step",step:step});}
 function uiReady(){
   var me=client.view?playerById(client.view,client.mySeatId):null;
   sendAction({type:"ready",ready:!(me&&me.ready)});}
-function chipHTML(val,cls,style,prefix,title){
-  return '<span class="chip '+(isMoney(val)?"money":"event")+(cls?" "+cls:"")+'"'+
-    (style?' style="'+style+'"':"")+(title?' title="'+title+'"':"")+'>'+
-    (prefix||"")+cardLabel(val)+'</span>';}
+function chipHTML(val,cls,style,prefix,title,city){
+  var inner=(prefix||"")+cardLabel(val);
+  var clsAttr='class="chip '+(isMoney(val)?"money":"event")+(cls?" "+cls:"")+'"';
+  if(city!==undefined&&city!==null&&validCityKey(city)&&validCardVal(val))
+    return '<button type="button" '+clsAttr+(style?' style="'+style+'"':"")+
+      ' title="點看效果說明" onclick="event.stopPropagation();uiCardInfo('+
+      (city==="chi"?"'chi'":city)+",'"+val+"')\">"+inner+'</button>';
+  return '<span '+clsAttr+(style?' style="'+style+'"':"")+
+    (title?' title="'+title+'"':"")+'>'+inner+'</span>';}
 function compHTML(v,key){
   var held={},pub={},hiddenLeft=(v.hidden&&v.hidden[key]!==undefined)?1:0;
   (v.myHand||[]).forEach(function(c){
@@ -1089,11 +1577,11 @@ function compHTML(v,key){
     pub[String(val)]=(pub[String(val)]||0)+1;});
   return CITIES[key].cards.map(function(val){
     var k=String(val);
-    if(held[k]>0){held[k]--;return chipHTML(val,"held","","","這張在你手上");}
-    if(pub[k]>0){pub[k]--;return chipHTML(val,"shown","","✓ ","已公開，不是隱藏卡");}
+    if(held[k]>0){held[k]--;return chipHTML(val,"held","","","這張在你手上",key);}
+    if(pub[k]>0){pub[k]--;return chipHTML(val,"shown","","✓ ","已公開，不是隱藏卡",key);}
     if(hiddenLeft>0&&String(v.hidden[key])===k){hiddenLeft--;
-      return chipHTML(val,"hiddenrevealed","","★ ","這張是隱藏卡");}
-    return chipHTML(val,"","","","未知：可能是隱藏卡、別人手牌或移出的牌");
+      return chipHTML(val,"hiddenrevealed","","★ ","這張是隱藏卡",key);}
+    return chipHTML(val,"","","","未知：可能是隱藏卡、別人手牌或移出的牌",key);
   }).join("");}
 function legendHTML(){
   return '<div class="legend" aria-label="牌面標記圖例">'+
@@ -1113,8 +1601,7 @@ function cityCardHTML(v,key,myTurnPlace,me){
     '<span>'+CITIES[key].name+'</span><span class="num">城市 '+key+'</span>';
   var color=isChi?"#8e1414":CITIES[key].color;
   var leader=leaderGroup(v,key);
-  var tag=myTurnPlace?"button":"div";
-  var html='<'+tag+(myTurnPlace?' type="button"':"")+' class="city'+(myTurnPlace?" clickable":"")+
+  var html='<div class="city'+(myTurnPlace?" clickable":"")+
     (client.ui.selKey!==null&&String(client.ui.selKey)===String(key)?" sel":"")+'" '+
     (myTurnPlace?'onclick="uiSelectCity(\''+key+'\')"':"")+
     ' aria-label="'+cityName(key)+'">'+
@@ -1122,18 +1609,19 @@ function cityCardHTML(v,key,myTurnPlace,me){
   if(isChi){
     var pool=chicagoPool(v);
     html+='<span class="small muted" style="display:block;line-height:1.6">前方 '+v.chicagoPos+
-      ' 座城市最後公開卡合計 $'+pool.sum+'，控制者得半額 <b>$'+pool.payout+'</b>（事件卡算 0）。</span>';
+      ' 座城市最後公開卡合計 $'+pool.sum+'，控制者得半額 <b>$'+pool.payout+'</b>（事件卡算 0）。</span>'+
+      '<button type="button" class="chip" onclick="event.stopPropagation();uiCardInfo(\'chi\',0)">芝加哥說明</button>';
   }else{
     html+='<span class="comp">'+compHTML(v,key)+'</span>';
     html+='<span class="lbl" style="display:block">隱藏卡</span>';
-    if(v.hidden&&v.hidden[key]!==undefined)html+=chipHTML(v.hidden[key],"hiddenrevealed","","★ ");
+    if(v.hidden&&v.hidden[key]!==undefined)html+=chipHTML(v.hidden[key],"hiddenrevealed","","★ ","",key);
     else html+='<span class="chip hiddenback">？ 蓋著</span>';
     var pub=v.public[key]||[];
     html+='<span class="lbl" style="display:block">公開卡（最右為最後公開）</span>';
     html+=pub.length?'<span class="comp">'+pub.map(function(c,i){
       return chipHTML(c,"pub"+(i===pub.length-1?" top":""),
         "background:"+color+";border-color:"+color,"",
-        i===pub.length-1?"最後公開（影響芝加哥獎金）":"已公開");}).join("")+'</span>':
+        i===pub.length-1?"最後公開（影響芝加哥獎金）":"已公開",key);}).join("")+'</span>':
       '<span class="small muted">尚無</span>';
   }
   html+='<span class="lbl" style="display:block">派駐方塊'+
@@ -1154,8 +1642,10 @@ function cityCardHTML(v,key,myTurnPlace,me){
   if(myTurnPlace&&me){
     var need=minNeed(v,me,key);
     html+='<span class="lbl" style="display:block">'+
-      (need<0?"你已領先，不可加派":"至少放 "+need+" 塊才能控制")+'</span>';}
-  html+='</span></'+tag+'>';
+      (need<0?"你已領先，不可加派":"至少放 "+need+" 塊才能控制")+'</span>'+
+      '<button type="button" class="btn mini pick-btn" onclick="event.stopPropagation();uiSelectCity(\''+
+      key+'\')">選這座城市派人</button>';}
+  html+='</span></div>';
   return html;}
 function handCardHTML(card,idx,clickable){
   var money=isMoney(card.val);
@@ -1164,14 +1654,21 @@ function handCardHTML(card,idx,clickable){
     '<span class="vl" style="display:block">'+cardLabel(card.val)+'</span>';
   var cls='handcard '+(money?"money":"event");
   var style=' style="--city:'+CITIES[card.city].color+'"';
-  if(clickable)return '<button type="button" class="'+cls+'"'+style+' onclick="uiReveal('+idx+')" '+
-    'aria-label="公開 '+CITIES[card.city].name+' '+cardLabel(card.val)+'">'+inner+'</button>';
-  return '<div class="'+cls+'"'+style+'>'+inner+'</div>';}
+  var info='<button type="button" class="info-btn" onclick="uiCardInfo('+card.city+
+    ",'"+card.val+"')\">說明</button>";
+  if(clickable)return '<span class="handwrap"><button type="button" class="'+cls+'"'+style+
+    ' onclick="uiReveal('+idx+')" aria-label="公開 '+CITIES[card.city].name+' '+
+    cardLabel(card.val)+'">'+inner+'</button>'+info+'</span>';
+  return '<span class="handwrap"><button type="button" class="'+cls+'"'+style+
+    ' onclick="uiCardInfo('+card.city+",'"+card.val+"')\" aria-label=\""+
+    CITIES[card.city].name+' '+cardLabel(card.val)+' 說明">'+inner+'</button>'+info+'</span>';}
 function policeHTML(v){
   var html='<div class="police">';
   v.policeRevealed.forEach(function(c){
-    html+='<span class="badge-card '+c+'">'+
-      (c==="gold"?"金警徽":c==="silver"?"銀警徽":"萬用警徽")+'</span>';});
+    var pc=(c==="gold"||c==="silver"||c==="wild")?c:"wild";
+    html+='<button type="button" class="badge-card '+pc+'" onclick="uiInfoText(\'警察卡\','+
+      '\'每回合倒數第二輪翻 1 張累計；湊出 3 個同色警徽（萬用可作金或銀）時，該回合為最後一回合。\')">'+
+      (c==="gold"?"金警徽":c==="silver"?"銀警徽":"萬用警徽")+'</button>';});
   for(var i=0;i<v.policeLeft;i++)html+='<span class="badge-card back">警察卡</span>';
   html+='</div>';
   var gold=v.policeRevealed.filter(function(c){return c==="gold";}).length;
@@ -1181,6 +1678,36 @@ function policeHTML(v){
     '。每回合倒數第二輪翻 1 張，湊滿 3 個同色（萬用可作金或銀）該回合即最後一回合。'+
     (v.finalRound?' <b>本回合是最後一回合！</b>':"")+'</p>';
   return html;}
+function playerColHTML(v,p,cur){
+  var isMe=p.seatId===v.mySeatId;
+  var isTurn=cur&&cur.seatId===p.seatId&&v.phase==="play";
+  var outTxt=(p.out||[]).filter(function(o){return o.until>v.round;}).map(function(o){
+    return (o.kind==="hospital"?"住院":"坐牢")+"（第 "+o.until+" 回合回收）";}).join("、");
+  var backs="";
+  for(var i=0;i<Math.min(p.handCount||0,6);i++)backs+='<span class="cardback"></span>';
+  var html='<div class="p-row'+(isTurn?" turn":"")+(isMe?" me":"")+'">'+
+    '<span class="avatar" style="background:'+GROUP_DEFS[p.group].css+'">'+
+    esc((p.name||"？").slice(0,1))+'</span>'+
+    '<div class="p-main"><span class="score-pill"><span class="gold">$</span>'+
+    (v.groupScore[p.group]||0)+'<span aria-hidden="true">|</span>大 '+
+    Math.max(0,bigAvail(v,p))+' 小 '+Math.max(0,smallAvail(v,p))+'</span>'+
+    '<div class="p-name">'+esc(p.name)+(isMe?"（你）":"")+
+    (p.seatId===(v.hostSeatId||"s1")?'<span class="badge">房主</span>':"")+
+    (p.isBot?'<span class="badge">機器人</span>':
+      (!p.connected?'<span class="badge warn">斷線託管</span>':""))+
+    (isTurn?'<span class="badge">行動中</span>':"")+'</div>'+
+    '<div class="p-sub">'+GROUP_DEFS[p.group].name+'・手牌 '+(p.handCount||0)+
+    ' 張・共有大 '+p.bigTotal+'／小 '+p.smallTotal+
+    (outTxt?"・"+esc(outTxt):"")+
+    (v.exile[p.group]!==undefined?"・被驅逐出"+cityName(v.exile[p.group]):"")+
+    '</div>'+(backs?'<div class="cardbacks" aria-hidden="true">'+backs+'</div>':"")+
+    '</div></div>';
+  return html;}
+function actionPillHTML(icon,title,desc,onclick,primary,disabled){
+  return '<button type="button" class="action-pill'+(primary?" primary":"")+'" '+
+    (disabled?"disabled":"")+(onclick?' onclick="'+onclick+'"':"")+'>'+
+    '<span class="ic">'+icon+'</span><span><span class="at">'+title+'</span>'+
+    '<span class="ad" style="display:block">'+desc+'</span></span></button>';}
 function renderGame(v){
   var me=playerById(v,v.mySeatId);
   var cur=currentPlayer(v);
@@ -1190,105 +1717,115 @@ function renderGame(v){
   var turnKey=v.round+"-"+v.cycle+"-"+v.turnIdx+"-"+v.turnStep+"-"+v.phase;
   if(client.ui.turnKey!==turnKey){client.ui.turnKey=turnKey;
     client.ui.selKey=null;client.ui.selBig=1;client.ui.selSmall=0;}
-  var html='<div class="actionbar"><div class="roomline"><span>房間碼</span>'+
-    '<span class="roomcode">'+esc(client.code)+'</span>'+
-    '<span>第 '+v.round+' 回合・第 '+(v.cycle+1)+'／'+v.handSize+' 輪</span>'+
-    (v.finalRound?'<span class="badge warn">最後一回合</span>':"")+
-    (v.settings.botCount>0?
-      '<span class="badge">機器人難度：'+BOT_LEVELS[botLevel(v)]+'</span>':"")+
-    '<span class="grow"></span><button type="button" class="btn danger" onclick="askLeave()">'+
-    (client.mode==="host"&&!client.solo?"中止對局":"離開")+'</button></div>';
+  var phaseTitle="",instr="",actions="";
   if(v.phase==="play"){
-    html+='<div class="phase">'+(myTurn?"輪到你了":esc(cur?cur.name:"？")+" 行動中")+
-      '<span class="badge">起始：'+esc(v.players[v.startSeatIdx]?v.players[v.startSeatIdx].name:"？")+'</span></div>';
+    phaseTitle=myTurn?"輪到你了":(cur?cur.name:"？")+" 行動中";
     if(myReveal){
-      html+='<div class="instr">先公開 1 張手牌，疊到對應城市下方（不直接給獎勵，提供資訊並影響芝加哥獎金）。</div>'+
-        '<div class="hand">'+v.myHand.map(function(c,i){return handCardHTML(c,i,true);}).join("")+'</div>';
+      instr="先公開 1 張手牌，疊到對應城市下方（不直接給獎勵，提供資訊並影響芝加哥獎金）。點下方大手牌公開。";
+      actions+=actionPillHTML("公","公開手牌","點下方一張大手牌公開到對應城市",
+        "document.getElementById('myHandPanel').scrollIntoView({behavior:'smooth'})",true,false);
     }else if(myPlace){
-      html+='<div class="instr">再選擇派人：點下方城市卡選城市，調整大／小方塊後確認；'+
-        '放完必須比目前最多的一方還多。也可以不派人。'+
-        '你手邊：大方塊 '+Math.max(0,bigAvail(v,me))+'、小方塊 '+Math.max(0,smallAvail(v,me))+'。</div>';
+      instr="再選擇派人：點中央城市卡選城市，右側調整大／小方塊後確認；放完必須比目前最多的一方還多。也可以不派人。你手邊：大方塊 "+
+        Math.max(0,bigAvail(v,me))+"、小方塊 "+Math.max(0,smallAvail(v,me))+"。";
       if(client.ui.selKey!==null){
         var key=client.ui.selKey;
         var err=validatePlace(v,me,key,client.ui.selBig,client.ui.selSmall);
-        html+='<div class="controls"><b>'+cityName(key)+'</b>'+
-          '<span class="stepper">大 <button type="button" onclick="uiStepCube(\'big\',-1)" aria-label="減少大方塊">−</button>'+
+        actions+='<div class="cube-panel"><b>派人進'+cityName(key)+'</b>'+
+          '<div class="controls"><span class="stepper">大 '+
+          '<button type="button" onclick="uiStepCube(\'big\',-1)" aria-label="減少大方塊">−</button>'+
           '<span class="n">'+client.ui.selBig+'</span>'+
           '<button type="button" onclick="uiStepCube(\'big\',1)" aria-label="增加大方塊">＋</button></span>'+
-          '<span class="stepper">小 <button type="button" onclick="uiStepCube(\'small\',-1)" aria-label="減少小方塊">−</button>'+
+          '<span class="stepper">小 '+
+          '<button type="button" onclick="uiStepCube(\'small\',-1)" aria-label="減少小方塊">−</button>'+
           '<span class="n">'+client.ui.selSmall+'</span>'+
-          '<button type="button" onclick="uiStepCube(\'small\',1)" aria-label="增加小方塊">＋</button></span>'+
-          '<button type="button" class="btn primary" onclick="uiPlace()" '+(err?"disabled":"")+'>確認派人</button>'+
-          '<button type="button" class="btn" onclick="uiSkip()">不派人</button></div>'+
+          '<button type="button" onclick="uiStepCube(\'small\',1)" aria-label="增加小方塊">＋</button></span></div>'+
           (err?'<div class="instr" style="color:var(--red);font-weight:700">'+esc(err)+'</div>':
-            '<div class="instr" style="font-weight:700">放下後你將控制'+cityName(key)+'。</div>');
+            '<div class="instr" style="font-weight:700">放下後你將控制'+cityName(key)+'。</div>')+
+          '</div>';
+        actions+=actionPillHTML("派","確認派人","放下後不可更改，控制"+cityName(key),
+          "uiPlace()",true,!!err);
       }else{
-        html+='<div class="controls"><button type="button" class="btn" onclick="uiSkip()">不派人，結束行動</button></div>';
+        actions+=actionPillHTML("選","選城市派人","點中央一座城市卡，再調整方塊數量",
+          "",true,true);
       }
+      actions+=actionPillHTML("跳","不派人","保留方塊，結束本輪行動","uiSkip()",false,false);
     }else{
-      html+='<div class="instr">等待 '+esc(cur?cur.name:"？")+
+      instr="等待 "+(cur?cur.name:"？")+
         (v.turnStep==="reveal"?" 公開手牌…":" 派人…")+
-        (cur&&!cur.connected&&!cur.isBot?"（斷線，機器人託管中）":"")+'</div>';
+        (cur&&!cur.connected&&!cur.isBot?"（斷線，機器人託管中）":"");
+      actions+=actionPillHTML("等","等待行動","輪到你時這裡會出現行動按鈕","",false,true);
     }
   }else if(v.phase==="resolve"){
-    html+='<div class="phase">第 '+v.round+' 回合結算</div>'+
-      '<div class="instr">'+(v.finalRound?"最後一回合結算完成，看最終結果。":
-        "看完結算後進入下一回合（芝加哥向後移 1 格、起始玩家順時針傳）。")+'</div>'+
-      '<div class="controls"><button type="button" class="btn primary big" onclick="uiNext()">'+
-      (v.finalRound?"看最終結果":"進入下一回合")+'</button></div>';
+    phaseTitle="第 "+v.round+" 回合結算";
+    instr=v.finalRound?"最後一回合結算完成，看最終結果。":
+      "看完結算後進入下一回合（芝加哥向後移 1 格、起始玩家順時針傳）。";
+    actions+=actionPillHTML("進",v.finalRound?"看最終結果":"進入下一回合",
+      v.finalRound?"公布獲勝者":"芝加哥向後移 1 格，重新發牌","uiNext()",true,false);
   }else if(v.phase==="over"){
     var winNames=(v.winners||[]).map(function(g){
       return GROUP_DEFS[g].name+"（"+groupMembers(v,g).map(function(p){return p.name;}).join("、")+"）";
     }).join("、");
-    html+='<div class="phase">遊戲結束：'+esc(winNames)+' 獲勝！</div>'+
-      '<div class="instr">最終金錢：'+v.groupScore.map(function(s,g){
-        return GROUP_DEFS[g].name+" $"+s;}).join("、")+'。</div>'+
-      '<div class="controls">'+
-      (client.mode==="host"&&!client.solo?
-        '<button type="button" class="btn primary big" onclick="sendAction({type:\'abort\'})">回到準備室再來一局</button>':"")+
-      '<button type="button" class="btn" onclick="askLeave()">離開</button></div>';
+    phaseTitle="遊戲結束："+winNames+" 獲勝！";
+    instr="最終金錢："+v.groupScore.map(function(s,g){
+      return GROUP_DEFS[g].name+" $"+s;}).join("、")+"。";
+    if(client.mode==="host"&&!client.solo)
+      actions+=actionPillHTML("再","回到準備室再來一局","全員回準備室，筆記自動清除",
+        "sendAction({type:'abort'})",true,false);
+    else
+      actions+=actionPillHTML("等","等房主再來一局","或用右上角小按鈕離開房間","",false,true);
   }
-  html+='</div>';
+  var html='<div class="table-top">'+
+    '<div class="round-box"><div class="rb-label">回合</div>'+
+    '<div class="rb-num">'+v.round+'<small> 第 '+(v.cycle+1)+'／'+v.handSize+' 輪</small></div></div>'+
+    '<div class="tt-main"><div class="tt-phase">'+esc(phaseTitle)+
+    (v.finalRound?' <span class="badge warn">最後一回合</span>':"")+'</div>'+
+    '<div class="tt-instr">'+esc(instr)+'</div>'+
+    '<div class="tt-room"><span>房間碼</span><span class="roomcode">'+esc(client.code)+'</span>'+
+    copyBtnsHTML()+
+    '<span>起始：'+esc(v.players[v.startSeatIdx]?v.players[v.startSeatIdx].name:"？")+'</span>'+
+    (v.settings.botCount>0?
+      '<span class="badge">機器人難度：'+BOT_LEVELS[botLevel(v)]+
+      '・速度 '+BOT_SPEEDS[botSpeed(v)]+'</span>':"")+
+    '</div></div>'+
+    '<span class="top-actions"><button type="button" class="btn mini danger" onclick="askLeave()">'+
+    (client.mode==="host"&&!client.solo?"中止遊戲":"離開房間")+'</button></span></div>';
   if(client.error)html+='<div class="err">'+esc(client.error)+'</div>';
-  html+='<section class="card"><h2>城市列（芝加哥在第 '+(v.chicagoPos+1)+' 格）</h2>'+legendHTML()+
+  if(v.notice)html+='<div class="notice">'+esc(v.notice)+'</div>';
+  var bubble=v.log&&v.log.length?v.log[0]:instr;
+  html+='<div class="table-grid">'+
+    '<aside class="players-col" aria-label="玩家">'+
+    v.players.map(function(p){return playerColHTML(v,p,cur);}).join("")+'</aside>'+
+    '<main class="center-col"><div class="msg-bubble">'+esc(bubble)+'</div>'+
+    '<section class="center-card" style="margin-top:0"><h2>城市列（芝加哥在第 '+
+    (v.chicagoPos+1)+' 格）</h2>'+legendHTML()+
     '<div class="city-grid">'+rowKeys(v).map(function(key){
       return cityCardHTML(v,key,myPlace,me);}).join("")+'</div></section>';
   if(v.phase==="resolve"||v.phase==="over"){
-    html+='<section class="card"><h2>結算結果</h2>'+
+    html+='<section class="center-card"><h2>結算結果</h2>'+
       v.resolveResults.map(function(r){
         return '<div class="result-row">'+esc(r.text)+'</div>';}).join("")+'</section>';}
-  html+='<section class="card"><h2>玩家</h2>';
-  v.players.forEach(function(p){
-    var outTxt=(p.out||[]).filter(function(o){return o.until>v.round;}).map(function(o){
-      return (o.kind==="hospital"?"住院":"坐牢")+"（第 "+o.until+" 回合回收）";}).join("、");
-    var extra=GROUP_DEFS[p.group].name+"・手牌 "+p.handCount+" 張・手邊大方塊 "+
-      Math.max(0,bigAvail(v,p))+"／小方塊 "+Math.max(0,smallAvail(v,p))+
-      "（共有大 "+p.bigTotal+"、小 "+p.smallTotal+"）"+
-      (outTxt?"・"+outTxt:"")+
-      (v.exile[p.group]!==undefined?"・被驅逐出"+cityName(v.exile[p.group]):"");
-    var row=playerRowHTML(v,p,extra);
-    row=row.replace('class="player','class="player'+
-      (cur&&cur.seatId===p.seatId&&v.phase==="play"?" turn":""));
-    var cut=row.lastIndexOf("</div>");
-    row=row.slice(0,cut)+'<span class="score">$'+v.groupScore[p.group]+'</span>'+row.slice(cut);
-    html+=row;});
-  html+='</section>';
-  html+='<section class="card"><h2>我的手牌</h2>';
+  html+='<section class="center-card"><h2>警察卡</h2>'+policeHTML(v)+'</section>'+
+    '</main>'+
+    '<aside class="actions-col" id="actionsCol" aria-label="行動">'+actions+'</aside></div>';
+  html+='<section class="hand-panel" id="myHandPanel"><h2>我的手牌（'+
+    v.myHand.length+' 張）</h2>';
   if(v.myHand.length)
     html+='<div class="hand">'+v.myHand.map(function(c,i){
       return handCardHTML(c,i,myReveal);}).join("")+'</div>'+
-      (myReveal?'<p class="note">點一張手牌公開到對應城市。</p>':
-        '<p class="note">只有你看得到自己的手牌。</p>');
-  else html+='<p class="muted">手牌已出完。</p>';
+      (myReveal?'<p class="note">點一張大手牌公開到對應城市；點「說明」看效果。</p>':
+        '<p class="note">只有你看得到自己的手牌；點牌面或「說明」看技能／效果。</p>');
+  else html+='<p class="note">手牌已出完。</p>';
   html+='</section>';
-  html+='<section class="card"><h2>警察卡</h2>'+policeHTML(v)+'</section>';
+  html+='<section class="card"><h2>我的筆記</h2>'+
+    '<textarea class="notebox" placeholder="只有自己看得到，下一局開始時自動清除…" '+
+    'oninput="client.ui.note=this.value">'+esc(client.ui.note)+'</textarea></section>';
   html+='<section class="card"><h2>對局紀錄</h2><div class="log">'+
     v.log.map(function(m){return '<div>'+esc(m)+'</div>';}).join("")+'</div></section>';
   html+='<section class="card">'+rulesHTML()+'</section>';
   document.getElementById("app").innerHTML=html;}
 function uiReveal(idx){sendAction({type:"reveal",idx:idx});}
 function uiSelectCity(key){
-  var v=client.view,me=playerById(v,v.mySeatId);
+  var v=client.view;if(!v)return;var me=playerById(v,v.mySeatId);if(!me)return;
   client.ui.selKey=(key==="chi"?"chi":+key);
   var need=minNeed(v,me,client.ui.selKey);
   var own=groupPlaced(v,client.ui.selKey,me.group);
@@ -1298,7 +1835,9 @@ function uiSelectCity(key){
   client.ui.selSmall=smallUse;
   client.ui.selBig=Math.min(bigAvail(v,me),want-smallUse);
   if(client.ui.selBig<0)client.ui.selBig=0;
-  render();}
+  render();
+  if(window.innerWidth<980){var ac=document.getElementById("actionsCol");
+    if(ac&&ac.scrollIntoView)ac.scrollIntoView({behavior:"smooth",block:"center"});}}
 function uiStepCube(kind,delta){
   if(kind==="big")client.ui.selBig=clamp(client.ui.selBig+delta,0,9);
   else client.ui.selSmall=clamp(client.ui.selSmall+delta,0,9);
@@ -1312,10 +1851,18 @@ function uiNext(){sendAction({type:"next"});}
 function render(){
   if(!client.mode||!client.view){renderHome();return;}
   var v=client.view;
+  if(client.ui.gameId!==null&&client.ui.gameId!==v.gameId){
+    client.ui.note="";client.ui.selKey=null;}
+  client.ui.gameId=v.gameId;
+  if(v.phase==="lobby")client.ui.note="";
   if(v.phase==="lobby")renderLobby(v);else renderGame(v);
   var scrollKey=v.phase+"-"+v.round;
   if(client.ui.scrollKey!==scrollKey){client.ui.scrollKey=scrollKey;
     if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo(0,0);}}
+try{
+  var roomParam=new URLSearchParams(window.location.search).get("room");
+  if(roomParam)client.home.code=roomParam.trim().toUpperCase().slice(0,4);
+}catch(e){}
 render();
 </script>
 </body>
