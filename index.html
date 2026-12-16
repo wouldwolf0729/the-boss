@@ -174,6 +174,12 @@ var COMBOS={2:[[1,2,3],[2,3,5],[1,2,8],[1,2,4,7]],
 var GROUP_DEFS=[{name:"紅幫",css:"#d32f2f"},{name:"黃幫",css:"#f9a825"},
  {name:"白幫",css:"#eceff1"},{name:"藍幫",css:"#1565c0"},{name:"黑幫",css:"#37474f"}];
 var BOT_NAMES=["阿龍","刀疤強","小辣椒","老莫","金牙仔","黑貓","阿豹","玫瑰姐","鐵頭","瘸子李"];
+var BOT_LEVELS=["簡單","中等","困難","專家"];
+var BOT_LEVEL_NOTES=[
+ "公開手牌與派人多半隨機，常浪費小方塊，適合新手練習。",
+ "會評估城市收益與芝加哥獎金，帶一點隨機性。",
+ "評估城市期望收益與事件風險，保留小方塊用在關鍵城市。",
+ "精算隱藏卡期望值、芝加哥半額與警察卡結束時機，並針對領先者搶城。"];
 var PEER_PREFIX="hei-bang-lao-da-";
 function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -187,7 +193,7 @@ function numGroups(G){return G.settings.playerCount===6?3:G.settings.playerCount
 
 var client={mode:null,myName:"",code:"",peer:null,hostConn:null,conns:{},mySeatId:null,
   view:null,error:"",joining:false,solo:false,
-  home:{count:4,name:"",code:""},
+  home:{count:4,name:"",code:"",botLevel:1},
   ui:{selKey:null,selBig:1,selSmall:0,turnKey:"",scrollKey:""}};
 var host=null,botTimer=null,countdownTimer=null,resolveTimer=null,botToken=0;
 function log(G,msg){G.log.unshift(msg);if(G.log.length>90)G.log.length=90;}
@@ -264,6 +270,8 @@ function normalizeSettings(G,s){
   if(G)maxBots=Math.min(maxBots,s.playerCount-humans(G).length);
   s.botCount=clamp(Math.round(s.botCount)||0,0,Math.max(0,maxBots));
   s.combo=clamp(Math.round(s.combo)||0,0,COMBOS[s.playerCount].length-1);
+  s.botLevel=(s.botLevel===undefined||s.botLevel===null||isNaN(+s.botLevel))?
+    1:clamp(Math.round(+s.botLevel),0,3);
   return s;}
 function hostCreateRoom(name,settings,solo){
   client.mode="host";client.myName=name;client.error="";client.solo=!!solo;
@@ -367,7 +375,8 @@ function startGame(){
   G.handSize=n<=4?5:4;
   G.startSeatIdx=Math.floor(Math.random()*n);
   log(G,"對局開始！"+n+" 人"+(six?"，3 隊各 2 人團隊戰":"")+"，城市組合 "+
-    COMBOS[n][G.settings.combo].map(function(c){return CITIES[c].name;}).join("、")+"＋芝加哥。");
+    COMBOS[n][G.settings.combo].map(function(c){return CITIES[c].name;}).join("、")+"＋芝加哥"+
+    (G.settings.botCount>0?"，機器人難度 "+BOT_LEVELS[botLevel(G)]:"")+"。");
   setupRound();}
 function setupRound(){
   var G=host;G.round++;G.phase="play";G.finalRound=false;G.resolvePlaced=null;
@@ -571,14 +580,188 @@ function sendAction(a){
 function cardValue(v){
   if(isMoney(v))return v;
   return {gun:-2.2,exile:-1.6,brawl:3.0,hospital:-1.1,jail:-1.9,theft:-2}[v]||0;}
-function cityEV(G,p,city){
+function botLevel(G){
+  var lv=G&&G.settings?G.settings.botLevel:1;
+  return (lv===undefined||lv===null||isNaN(+lv))?1:clamp(Math.round(+lv),0,3);}
+/* 合法資訊：城市組成扣掉公開卡與自己手牌，剩下的是隱藏卡的可能範圍 */
+function remainingPool(G,p,city){
   var pool=CITIES[city].cards.slice();
   function removeOne(v){var i=pool.indexOf(v);if(i>=0)pool.splice(i,1);}
   (G.public[city]||[]).forEach(removeOne);
   p.hand.forEach(function(c){if(c.city===city)removeOne(c.val);});
+  return pool;}
+function cityEV(G,p,city){
+  var pool=remainingPool(G,p,city);
   if(!pool.length)return 0;
   return pool.reduce(function(a,v){return a+cardValue(v);},0)/pool.length;}
+/* 只用已翻警察卡與已知組成（金2、銀2、萬用1）推估結束時機 */
+function policeOutlook(G){
+  var gold=0,silver=0,wild=0;
+  (G.policeRevealed||[]).forEach(function(c){
+    if(c==="gold")gold++;else if(c==="silver")silver++;else wild++;});
+  var leftGold=Math.max(0,2-gold),leftSilver=Math.max(0,2-silver),
+    leftWild=Math.max(0,1-wild);
+  var total=leftGold+leftSilver+leftWild,endNext=0;
+  if(total>0){
+    if(gold+wild>=2)endNext+=leftGold/total;
+    if(silver+wild>=2)endNext+=leftSilver/total;
+    if(gold+wild>=2||silver+wild>=2)endNext+=leftWild/total;}
+  var urgency;
+  if(G.finalRound)urgency=1;
+  else if(G.cycle<G.handSize-2)urgency=endNext;
+  else urgency=endNext*0.45;
+  return {endNext:endNext,urgency:clamp(urgency,0,1),cardsLeft:total};}
+function scoreLeader(G){
+  var best=null,bestScore=-1e9,tie=false;
+  for(var g=0;g<numGroups(G);g++){
+    var s=G.groupScore[g]||0;
+    if(s>bestScore){bestScore=s;best=g;tie=false;}
+    else if(s===bestScore)tie=true;}
+  return tie?null:best;}
+/* 專家：事件卡價值隨結束時機調整（越接近終局，方塊損失代價越低） */
+function expertCardValue(G,p,v,key){
+  if(isMoney(v))return v;
+  var u=policeOutlook(G).urgency;
+  if(v==="gun")return -2.4+1.1*u;
+  if(v==="jail")return -2.0+1.3*u;
+  if(v==="hospital")return -1.2+0.8*u;
+  if(v==="theft")return -2;
+  if(v==="exile")return -1.4+0.7*u;
+  if(v==="brawl"){
+    var others=0;
+    for(var g=0;g<numGroups(G);g++)
+      if(g!==p.group&&groupPlaced(G,key,g).total>0)others++;
+    return 4-(2.4-1.1*u)+0.35*others;}
+  return 0;}
+function cityEVSmart(G,p,city,expert){
+  var pool=remainingPool(G,p,city);
+  if(!pool.length)return {ev:0,risk:0};
+  var sum=0,down=0;
+  pool.forEach(function(v){
+    var val=expert?expertCardValue(G,p,v,city):cardValue(v);
+    sum+=val;if(val<0)down+=-val;});
+  return {ev:sum/pool.length,risk:down/pool.length};}
+function chicagoEVSmart(G,p,expert){
+  var cur=chicagoPool(G);
+  var frac=G.handSize>1?G.cycle/(G.handSize-1):1;
+  if(!expert)return cur.payout*(0.45+0.55*frac)+G.chicagoPos*0.35*(1-frac);
+  /* 精算半額：前方每城最後公開卡可能被後續公開蓋掉，依輪次加權現值與未知牌期望 */
+  var sum=0;
+  for(var i=0;i<G.chicagoPos;i++){
+    var c=G.cities[i],pub=G.public[c]||[];
+    var top=pub.length?pub[pub.length-1]:null;
+    var topVal=(top!==null&&isMoney(top))?top:0;
+    var pool=remainingPool(G,p,c);
+    var mAvg=pool.length?
+      pool.reduce(function(a,v){return a+(isMoney(v)?v:0);},0)/pool.length:0;
+    if(top===null)sum+=mAvg*(0.3+0.7*frac);
+    else{var changeW=(1-frac)*0.65;sum+=topVal*(1-changeW)+mAvg*changeW;}}
+  return Math.max(0,sum/2-0.2);}
+/* 困難／專家派方塊：優先用可回收的大方塊，小方塊保留給關鍵城市與終局 */
+function smartCubes(G,p,key,need,ev,expert,urgency){
+  var own=groupPlaced(G,key,p.group);
+  var bigAv=bigAvail(G,p),smallAv=smallAvail(G,p);
+  if(need>bigAv+smallAv)return null;
+  var lastCycle=G.cycle>=G.handSize-1;
+  var keyCity=ev>=2.6||(key==="chi"&&ev>=2);
+  var smallBudget=0;
+  if(lastCycle||urgency>0.75)smallBudget=smallAv;
+  else if(keyCity)smallBudget=Math.min(smallAv,expert?1:2);
+  else if(expert&&urgency>0.45)smallBudget=Math.min(smallAv,1);
+  var bigUse=Math.min(bigAv,need),smallUse=need-bigUse;
+  if(smallUse>smallBudget&&bigAv>=need){bigUse=need;smallUse=0;}
+  if(own.big+bigUse<1){
+    if(bigAv<1)return null;
+    bigUse=1;smallUse=need-1;}
+  if(bigUse>bigAv||smallUse>smallAv||bigUse<0||smallUse<0)return null;
+  if(validatePlace(G,p,key,bigUse,smallUse))return null;
+  return {big:bigUse,small:smallUse};}
+function botRevealSmart(G,p,level){
+  var expert=level>=3;
+  var chiLeader=leaderGroup(G,"chi"),leader=scoreLeader(G);
+  var urgency=policeOutlook(G).urgency;
+  var frac=G.handSize>1?G.cycle/(G.handSize-1):1;
+  var best=0,bestScore=-1e9;
+  p.hand.forEach(function(c,i){
+    var beforeChi=G.cities.indexOf(c.city)<G.chicagoPos;
+    var holder=leaderGroup(G,c.city);
+    var score=Math.random()*(expert?0.05:0.15);
+    if(isMoney(c.val)){
+      if(beforeChi){
+        if(chiLeader===p.group)score+=c.val*(0.25+0.55*frac);
+        else if(chiLeader!==null)score-=c.val*(0.3+0.4*frac);
+        else score-=c.val*0.18;
+        if(expert&&chiLeader!==null&&chiLeader===leader&&chiLeader!==p.group)
+          score-=c.val*0.2;
+        if(expert&&urgency>0.7&&chiLeader===p.group)score+=c.val*0.3;
+      }else{
+        score-=c.val*0.22;
+        if(holder!==null&&holder!==p.group)score+=c.val*0.12;}
+      if(holder===p.group)score-=0.15;
+    }else{
+      if(holder===p.group)score-=0.7;
+      else if(holder!==null)score-=0.25;
+      else score+=0.35;
+      if(beforeChi){
+        if(chiLeader===p.group)score-=0.5;
+        else if(chiLeader!==null)score+=0.55+0.4*frac;}
+      if(c.val==="brawl")score+=0.2;}
+    if(score>bestScore){bestScore=score;best=i;}});
+  return best;}
+function botPlaceSmart(G,p,level){
+  var expert=level>=3;
+  var lastCycle=G.cycle>=G.handSize-1;
+  var urgency=expert?policeOutlook(G).urgency:(G.finalRound?1:0.3);
+  var leader=scoreLeader(G),myScore=G.groupScore[p.group]||0;
+  var frac=G.handSize>1?G.cycle/(G.handSize-1):1;
+  var best=null,bestScore=(lastCycle||urgency>0.75)?-0.05:0.3;
+  rowKeys(G).forEach(function(key){
+    var need=minNeed(G,p,key);
+    if(need<1)return;
+    if(G.exile[p.group]!==undefined&&String(G.exile[p.group])===String(key))return;
+    var ev,risk=0;
+    if(key==="chi")ev=chicagoEVSmart(G,p,expert);
+    else{var r=cityEVSmart(G,p,key,expert);ev=r.ev;risk=r.risk;}
+    var cubes=smartCubes(G,p,key,need,ev,expert,urgency);
+    if(!cubes)return;
+    var score=ev-(expert?0.55:0.5)*risk;
+    score-=0.42*need+0.1*cubes.big;
+    score-=(expert?0.85:0.7)*cubes.small*(1-urgency*0.8);
+    if(expert)score-=(1-frac)*0.25*(need>1?1:0.4);
+    if(lastCycle)score+=ev*0.2;
+    var holder=leaderGroup(G,key);
+    if(holder!==null&&holder!==p.group){
+      if(ev>1.2)score+=0.35;
+      if(expert&&leader!==null&&holder===leader&&(G.groupScore[leader]||0)>myScore)
+        score+=0.3+0.12*Math.min(4,(G.groupScore[leader]||0)-myScore);}
+    score+=Math.random()*(expert?0.06:0.18);
+    if(score>bestScore){bestScore=score;
+      best={key:key,big:cubes.big,small:cubes.small};}});
+  return best;}
+function botPlaceEasy(G,p){
+  if(Math.random()<0.3)return null;
+  var options=[];
+  rowKeys(G).forEach(function(key){
+    var need=minNeed(G,p,key);
+    if(need<1)return;
+    if(G.exile[p.group]!==undefined&&String(G.exile[p.group])===String(key))return;
+    var own=groupPlaced(G,key,p.group);
+    var bigAv=bigAvail(G,p),smallAv=smallAvail(G,p);
+    var total=need+(Math.random()<0.35?1:0);
+    if(total>bigAv+smallAv)total=need;
+    if(total>bigAv+smallAv)return;
+    var smallUse=Math.min(smallAv,total-(own.big>0?0:1));
+    var bigUse=total-smallUse;
+    if(bigUse>bigAv){smallUse+=bigUse-bigAv;bigUse=bigAv;}
+    if(smallUse>smallAv||bigUse<0)return;
+    if(validatePlace(G,p,key,bigUse,smallUse))return;
+    options.push({key:key,big:bigUse,small:smallUse});});
+  if(!options.length)return null;
+  return options[Math.floor(Math.random()*options.length)];}
 function botRevealChoice(G,p){
+  var lv=botLevel(G);
+  if(lv===0)return Math.floor(Math.random()*p.hand.length);
+  if(lv>=2)return botRevealSmart(G,p,lv);
   var chiLeader=leaderGroup(G,"chi"),best=0,bestScore=-1e9;
   p.hand.forEach(function(c,i){
     var beforeChi=G.cities.indexOf(c.city)<G.chicagoPos;
@@ -592,6 +775,9 @@ function botRevealChoice(G,p){
     if(score>bestScore){bestScore=score;best=i;}});
   return best;}
 function botPlaceChoice(G,p){
+  var lv=botLevel(G);
+  if(lv===0)return botPlaceEasy(G,p);
+  if(lv>=2)return botPlaceSmart(G,p,lv);
   var lastCycle=G.cycle>=G.handSize-1;
   var best=null,bestScore=lastCycle?-0.1:0.25;
   rowKeys(G).forEach(function(key){
@@ -726,6 +912,7 @@ function rulesHTML(){
   '<li><b>回收與新回合：</b>大方塊結算後回收（永久移除、住院、坐牢者除外）；小方塊用過永久移出、未用保留。城市卡收回重洗重發，起始玩家順時針傳，警察卡與驅逐標記保留。</li>'+
   '<li><b>看牌顏色：</b>手牌整張是對應城市的顏色；城市組成標籤中，暗色＝那張在你手上、淡化打勾＝已公開、亮色＝未知（可能是隱藏卡、別人手牌或移出的牌）。公開卡用城市色實心，最後公開的一張有金框。</li>'+
   '<li><b>勝負：</b>最高金錢勝（6 人比隊伍總分）；同分比剩餘大方塊、再比小方塊，仍同分並列獲勝。</li>'+
+  '<li><b>機器人難度：</b>簡單／中等／困難／專家四檔（預設中等），在快速單人或準備室由房主設定、全房共用。難度只影響機器人的決策品質，機器人只用自己的手牌與公開資訊判斷，不會偷看隱藏卡。</li>'+
   '</ul></details>';}
 function comboLabel(n,idx){
   return COMBOS[n][idx].map(function(c){return CITIES[c].name;}).join("、")+"＋芝加哥";}
@@ -746,7 +933,11 @@ function renderHome(){
     '<label class="fld">總人數（不足由機器人補位）</label><div class="seg" role="group" aria-label="單人測試人數">';
   for(var n=2;n<=6;n++)
     html+='<button type="button" class="'+(h.count===n?"on":"")+'" onclick="uiHomeCount('+n+')">'+n+' 人</button>';
-  html+='</div><button type="button" class="btn primary home-btn" onclick="uiSolo()">開始單人測試</button>'+
+  html+='</div>';
+  html+=segHTML("機器人難度",BOT_LEVELS.map(function(name,i){
+    return {value:i,label:name};}),h.botLevel,"uiHomeBotLevel",false);
+  html+='<p class="note">'+BOT_LEVEL_NOTES[h.botLevel]+'</p>';
+  html+='<button type="button" class="btn primary home-btn" onclick="uiSolo()">開始單人測試</button>'+
     '<p class="note">6 人自動分 3 隊，你與一位機器人同隊。城市組合用預設第一組；多人房間可在準備室更改。</p></section></div>';
   html+='<section class="card">'+rulesHTML()+'</section>';
   document.getElementById("app").innerHTML=html;}
@@ -755,10 +946,16 @@ function readName(){
   var name=el?el.value.trim().slice(0,12):"";
   client.home.name=name;return name||"玩家";}
 function uiHomeCount(n){client.home.count=n;readName();renderHome();}
+function uiHomeBotLevel(lv){
+  client.home.botLevel=clamp(Math.round(lv)||0,0,3);
+  var codeEl=document.getElementById("codeInput");
+  if(codeEl)client.home.code=codeEl.value;
+  readName();renderHome();}
 function uiCreate(){hostCreateRoom(readName(),{playerCount:4,botCount:0,combo:0},false);}
 function uiSolo(){
   var n=client.home.count;
-  hostCreateRoom(readName(),{playerCount:n,botCount:n-1,combo:0},true);}
+  hostCreateRoom(readName(),{playerCount:n,botCount:n-1,combo:0,
+    botLevel:client.home.botLevel},true);}
 function uiJoin(){
   var el=document.getElementById("codeInput");
   var code=el?el.value.trim().toUpperCase():"";
@@ -778,7 +975,7 @@ function playerRowHTML(v,p,extra){
     '<span class="dot" style="background:'+GROUP_DEFS[g].css+'"></span>'+
     '<div class="grow"><span class="nm">'+esc(p.name)+'</span>';
   if(p.seatId==="s1")html+='<span class="badge">房主</span>';
-  if(p.isBot)html+='<span class="badge">機器人</span>';
+  if(p.isBot)html+='<span class="badge">機器人・'+BOT_LEVELS[botLevel(v)]+'</span>';
   else if(!p.connected)html+='<span class="badge warn">斷線託管</span>';
   if(six)html+='<span class="badge">'+GROUP_DEFS[p.group].name+'</span>';
   html+='<div class="meta">'+(extra||"")+'</div></div></div>';
@@ -800,6 +997,9 @@ function renderLobby(v){
     html+=segHTML("總人數",counts,s.playerCount,"uiSetCount",!isHost);
     var bots=[];for(var b=0;b<s.playerCount;b++)bots.push({value:b,label:b+" 台"});
     html+=segHTML("機器人補位（真人座位 "+humanSlots(v)+" 位）",bots,s.botCount,"uiSetBots",!isHost);
+    html+=segHTML("機器人難度（全房共用）",BOT_LEVELS.map(function(name,i){
+      return {value:i,label:name};}),botLevel(v),"uiSetBotLevel",!isHost);
+    html+='<p class="note">'+BOT_LEVEL_NOTES[botLevel(v)]+'</p>';
     html+='<label class="fld">城市組合</label><div class="seg" role="group" aria-label="城市組合">';
     COMBOS[s.playerCount].forEach(function(combo,i){
       html+='<button type="button" class="'+(i===s.combo?"on":"")+'" '+(isHost?"":"disabled")+
@@ -817,7 +1017,8 @@ function renderLobby(v){
     }else html+='<p class="note">房主設定完成後會進入準備步驟。</p>';
   }else{
     html+='<h2>全員準備</h2><p class="instr">'+s.playerCount+' 人（真人 '+humanSlots(v)+
-      ' 位＋機器人 '+s.botCount+' 台），城市：'+comboLabel(s.playerCount,s.combo)+'。'+
+      ' 位＋機器人 '+s.botCount+' 台，難度 '+BOT_LEVELS[botLevel(v)]+'），城市：'+
+      comboLabel(s.playerCount,s.combo)+'。'+
       '真人到齊並全員按下準備後，倒數 3 秒開局。</p>';
     var me=playerById(v,v.mySeatId);
     html+='<div class="controls"><button type="button" class="btn primary big" onclick="uiReady()">'+
@@ -834,12 +1035,13 @@ function renderLobby(v){
   for(var i=0;i<s.botCount;i++)
     html+='<div class="player"><span class="dot" style="background:#9aa0ae"></span>'+
       '<div class="grow"><span class="nm">機器人座位</span><span class="badge">開局補位</span>'+
-      '<div class="meta">已準備</div></div></div>';
+      '<div class="meta">已準備・難度 '+BOT_LEVELS[botLevel(v)]+'</div></div></div>';
   html+='</section></div>';
   html+='<section class="card">'+rulesHTML()+'</section>';
   document.getElementById("app").innerHTML=html;}
 function uiSetCount(n){sendAction({type:"settings",settings:{playerCount:n}});}
 function uiSetBots(n){sendAction({type:"settings",settings:{botCount:n}});}
+function uiSetBotLevel(lv){sendAction({type:"settings",settings:{botLevel:lv}});}
 function uiSetCombo(i){sendAction({type:"settings",settings:{combo:i}});}
 function uiStep(step){sendAction({type:"step",step:step});}
 function uiReady(){
@@ -962,6 +1164,8 @@ function renderGame(v){
     '<span class="roomcode">'+esc(client.code)+'</span>'+
     '<span>第 '+v.round+' 回合・第 '+(v.cycle+1)+'／'+v.handSize+' 輪</span>'+
     (v.finalRound?'<span class="badge warn">最後一回合</span>':"")+
+    (v.settings.botCount>0?
+      '<span class="badge">機器人難度：'+BOT_LEVELS[botLevel(v)]+'</span>':"")+
     '<span class="grow"></span><button type="button" class="btn danger" onclick="askLeave()">'+
     (client.mode==="host"&&!client.solo?"中止對局":"離開")+'</button></div>';
   if(v.phase==="play"){
