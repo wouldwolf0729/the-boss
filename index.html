@@ -366,8 +366,9 @@ var BOT_LEVEL_NOTES=[
  "會評估城市收益與芝加哥獎金，帶一點隨機性。",
  "評估城市期望收益與事件風險，保留小方塊用在關鍵城市。",
  "精算隱藏卡期望值、芝加哥半額與警察卡結束時機，並針對領先者搶城。"];
-var BOT_SPEEDS=["慢","中","快"];
-var BOT_SPEED_FACTORS=[2,1,0.4];
+var BOT_SPEEDS=["慢 2倍","中 1倍","快 0.5倍","超慢 3倍"];
+var BOT_SPEED_FACTORS=[2,1,0.5,3];
+var BOT_SPEED_ORDER=[3,0,1,2];
 var EVENT_INFO={
  gun:"事件卡・手槍：結算時控制該城的一方永久移除 1 個大方塊（之後每回合都少一個）。",
  exile:"事件卡・驅逐：結算時控制該城的一方把驅逐標記放到該城，之後不能在該城派人；每方只有 1 個標記，再取得會移動。",
@@ -476,11 +477,11 @@ function normalizeSettings(G,s){
   s.botLevel=(s.botLevel===undefined||s.botLevel===null||isNaN(+s.botLevel))?
     1:clamp(Math.round(+s.botLevel),0,3);
   s.botSpeed=(s.botSpeed===undefined||s.botSpeed===null||isNaN(+s.botSpeed))?
-    1:clamp(Math.round(+s.botSpeed),0,2);
+    1:clamp(Math.round(+s.botSpeed),0,3);
   return s;}
 function botSpeed(G){
   var sp=G&&G.settings?G.settings.botSpeed:1;
-  return (sp===undefined||sp===null||isNaN(+sp))?1:clamp(Math.round(+sp),0,2);}
+  return (sp===undefined||sp===null||isNaN(+sp))?1:clamp(Math.round(+sp),0,3);}
 function hostCreateRoom(name,settings,solo){
   if(!solo&&typeof Peer==="undefined"){
     client.error="建立房間失敗：連線元件載入失敗，請檢查網路後重新整理再試（快速單人測試仍可遊玩）。";
@@ -1511,7 +1512,7 @@ function rulesHTML(){
   '<li><b>看牌顏色：</b>手牌整張是對應城市的顏色；城市組成標籤中，暗色＝那張在你手上、淡化打勾＝已公開、亮色＝未知（可能是隱藏卡、別人手牌或移出的牌）。公開卡用城市色實心，最後公開的一張有金框。</li>'+
   '<li><b>勝負：</b>最高金錢勝（6 人比隊伍總分）；同分比剩餘大方塊、再比小方塊，仍同分並列獲勝。</li>'+
   '<li><b>機器人難度：</b>簡單／中等／困難／專家四檔（預設中等），在快速單人或準備室由房主設定、全房共用。難度只影響機器人的決策品質，機器人只用自己的手牌與公開資訊判斷，不會偷看隱藏卡。全真人對局不顯示機器人難度。</li>'+
-  '<li><b>機器人速度：</b>慢／中／快三檔（預設中），在快速單人或準備室設定，實際縮放機器人行動延遲。</li>'+
+  '<li><b>機器人速度：</b>超慢（思考3倍）／慢（思考2倍）／中（思考1倍，預設）／快（思考0.5倍）四檔，在快速單人或準備室設定，實際縮放機器人行動延遲。</li>'+
   '<li><b>切換背景與房主接手：</b>遊玩中切到其他分頁或背景處理事情不會被判定斷線，回來會自動同步最新狀態。房主若離線，其他玩家不用退出，由最早加入的在線真人接手主持，遊戲繼續。</li>'+
   '<li><b>上一位行動與聊天室：</b>畫面上方顯示上一位玩家公開的牌與派人結果（未公開的手牌不會顯示）；下方玩家聊天室可與同房真人玩家打字聊天，機器人不發言。</li>'+
   '<li><b>看牌說明：</b>點城市組成標籤、公開卡或手牌下方的「說明」，可看該卡的技能／效果。</li>'+
@@ -1541,8 +1542,8 @@ function renderHome(){
   html+=segHTML("機器人難度",BOT_LEVELS.map(function(name,i){
     return {value:i,label:name};}),h.botLevel,"uiHomeBotLevel",false);
   html+='<p class="note">'+BOT_LEVEL_NOTES[h.botLevel]+'</p>';
-  html+=segHTML("機器人出牌速度",BOT_SPEEDS.map(function(name,i){
-    return {value:i,label:name};}),h.botSpeed,"uiHomeBotSpeed",false);
+  html+=segHTML("機器人出牌速度",BOT_SPEED_ORDER.map(function(i){
+    return {value:i,label:BOT_SPEEDS[i]};}),h.botSpeed,"uiHomeBotSpeed",false);
   html+='<button type="button" class="btn primary home-btn" onclick="uiSolo()">開始單人測試</button>'+
     '<p class="note">6 人自動分 3 隊，你與一位機器人同隊。城市組合用預設第一組；多人房間可在準備室更改。</p></section></div>';
   html+='<section class="card">'+rulesHTML()+'</section>';
@@ -1556,7 +1557,7 @@ function preserveHomeInputs(){
   if(codeEl)client.home.code=codeEl.value.trim().toUpperCase();
   readName();}
 function uiHomeCount(n){client.home.count=n;preserveHomeInputs();renderHome();}
-function uiHomeBotSpeed(sp){client.home.botSpeed=clamp(Math.round(sp)||0,0,2);
+function uiHomeBotSpeed(sp){client.home.botSpeed=clamp(Math.round(sp)||0,0,3);
   preserveHomeInputs();renderHome();}
 function uiHomeBotLevel(lv){
   client.home.botLevel=clamp(Math.round(lv)||0,0,3);
@@ -1658,8 +1659,8 @@ function renderLobby(v){
       html+=segHTML("機器人難度（全房共用）",BOT_LEVELS.map(function(name,i){
         return {value:i,label:name};}),botLevel(v),"uiSetBotLevel",!isHost);
       html+='<p class="note">'+BOT_LEVEL_NOTES[botLevel(v)]+'</p>';
-      html+=segHTML("機器人出牌速度",BOT_SPEEDS.map(function(name,i){
-        return {value:i,label:name};}),botSpeed(v),"uiSetBotSpeed",!isHost);}
+      html+=segHTML("機器人出牌速度",BOT_SPEED_ORDER.map(function(i){
+        return {value:i,label:BOT_SPEEDS[i]};}),botSpeed(v),"uiSetBotSpeed",!isHost);}
     html+='<label class="fld">城市組合</label><div class="seg" role="group" aria-label="城市組合">';
     COMBOS[s.playerCount].forEach(function(combo,i){
       html+='<button type="button" class="'+(i===s.combo?"on":"")+'" '+(isHost?"":"disabled")+
