@@ -2132,5 +2132,42 @@ try{
 }catch(e){}
 render();
 </script>
+<style>
+.full-rules-bottom{box-sizing:border-box;width:100%;max-width:100%;margin:24px 0 0;padding:16px 20px 32px;background:var(--panel,#ffffff);color:var(--ink,#111111);border-top:2px solid var(--line,#c8c8c8);line-height:1.7;font-size:1rem;overflow-wrap:anywhere;word-break:break-word}
+html[data-theme="dark"] .full-rules-bottom{background:var(--panel,#111111);color:var(--ink,#ffffff)}
+.full-rules-bottom summary{cursor:pointer;font-weight:700;font-size:1.1rem;padding:10px 4px;color:inherit}
+.full-rules-bottom h3{margin:20px 0 6px;font-size:1.05rem;color:inherit}
+.full-rules-bottom p,.full-rules-bottom li{color:inherit}
+.full-rules-bottom ul,.full-rules-bottom ol{margin:6px 0 10px;padding-left:1.4em}
+.full-rules-bottom table{box-sizing:border-box;width:100%;max-width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.95rem}
+.full-rules-bottom th,.full-rules-bottom td{border:1px solid var(--line,#c8c8c8);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+@media (max-width:640px){.full-rules-bottom{padding:14px 14px 28px;font-size:.97rem}.full-rules-bottom table{font-size:.88rem}.full-rules-bottom th,.full-rules-bottom td{padding:5px 6px}}
+</style>
+<details class="full-rules-bottom"><summary>完整規則（點開／收合）</summary><h2>黑幫老大完整規則</h2>
+<h3>人數與目標</h3><p>2～6 人；6 人為 3 隊各 2 人團隊戰（依座位交叉分隊，同隊同色、共用分數與驅逐標記）。遊戲結束時金錢最高者（6 人比隊伍總分）獲勝。</p>
+<h3>設置</h3><ul>
+<li><b>城市：</b>依人數選一組城市再加芝加哥。每座城市老大卡上顯示其城市卡組成（金錢面額或事件）。</li>
+<li><b>每回合發牌：</b>各城抽 1 張面朝下為隱藏卡，其餘混洗發手牌（2～4 人每人 5 張、5～6 人每人 4 張），發剩的牌面朝下移出本回合。</li>
+<li><b>方塊：</b>2～5 人每人大方塊 6、小方塊 3；6 人每人大 5、小 2。大小各算 1 塊。</li>
+<li><b>警察卡：</b>5 張（金警徽 2、銀警徽 2、萬用 1），遊戲開始時尚未翻開。</li></ul>
+<h3>流程</h3><ol>
+<li><b>你的行動：</b>先公開 1 張手牌，疊到對應城市下方（公開卡不直接給獎勵，只提供資訊並影響芝加哥獎金）；再選擇不派人，或選一座城市放 1 個以上方塊。放下後不可更改。</li>
+<li><b>派人限制：</b>放完後你（6 人以隊伍計）在該城的總數必須嚴格大於任何其他一方，不能追平；自己已領先的城市不可再加派。小方塊須該城已有你的大方塊、或同次同時放入大方塊。有自己驅逐標記的城市不可派人。芝加哥須先在其他城市有你的方塊（以場上已有為準）才能派人。</li>
+<li><b>警察卡與回合數：</b>每回合倒數第二輪開始時翻 1 張警察卡累計；湊出 3 個同色（萬用可作金或銀）時本回合為最後一回合，通常進行 3～5 回合。</li>
+<li><b>最後一輪順序：</b>依手邊未放置方塊總數多到少行動，同數時距起始玩家順時針最近者優先。</li>
+<li><b>結算：</b>逐城由方塊最多者取得該城隱藏卡效果（無人派駐的城市無人取得），效果見下表；芝加哥另計獎金。</li>
+<li><b>回收與新回合：</b>大方塊結算後回收（永久移除、住院、坐牢者除外）；小方塊用過永久移出、未用保留。城市卡收回重洗重發，起始玩家順時針傳，警察卡與驅逐標記保留。</li></ol>
+<h3>隱藏卡效果</h3><table><tr><th>卡</th><th>效果</th></tr>
+<tr><td>金錢</td><td>得卡面面額的金錢。</td></tr>
+<tr><td>手槍</td><td>永久移除自己 1 個大方塊。</td></tr>
+<tr><td>驅逐</td><td>把驅逐標記放到該城（每人／隊 1 個，再取得會移動，持續到遊戲結束），之後不可在該城派人。</td></tr>
+<tr><td>火拚</td><td>得 $4，且該城每種有方塊的顏色各永久移除 1 個大方塊（含自己）。</td></tr>
+<tr><td>醫院</td><td>1 個大方塊下回合不可用，之後回收。</td></tr>
+<tr><td>監獄</td><td>1 個大方塊接下來兩回合不可用，之後回收。</td></tr>
+<tr><td>竊盜</td><td>失去 $2（分數可低於 0）。</td></tr></table>
+<h3>芝加哥</h3><p>芝加哥起始在第一座城市之後，每回合結束向後移 1 格。控制芝加哥者得獎金＝芝加哥前方每座城市最後公開卡金錢面額總和的一半（向下取整）；事件卡與無公開卡算 0。</p>
+<h3>勝負</h3><p>最高金錢勝（6 人比隊伍總分）；同分比剩餘大方塊、再比小方塊，仍同分並列獲勝。</p>
+<h3>看牌與網頁版操作</h3><ul><li>手牌整張是對應城市的顏色；城市組成標籤中，暗色＝那張在你手上、淡化打勾＝已公開、亮色＝未知（可能是隱藏卡、別人手牌或移出的牌）。公開卡用城市色實心，最後公開的一張有金框。點城市組成標籤、公開卡或手牌下方的「說明」可看效果。</li><li>機器人難度簡單／中等（預設）／困難／專家，全房共用；機器人只用自己的手牌與公開資訊，不偷看隱藏卡。速度超慢／慢／中／快（預設中）。全真人對局不顯示機器人難度。</li><li>切換背景不會被判定斷線，回來自動同步；房主離線由最早加入的在線真人接手主持，遊戲繼續。畫面上方顯示上一位玩家公開的牌與派人結果（未公開手牌不顯示）；下方聊天室供真人聊天，機器人不發言。</li></ul>
+</details>
 </body>
 </html>
