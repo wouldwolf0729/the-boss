@@ -271,51 +271,121 @@ background:linear-gradient(165deg,var(--hero1),var(--hero2) 150%);border:1px sol
 .hand-panel .handcard{min-width:116px;min-height:148px;padding:13px 12px;border-radius:15px}
 .hand-panel .handcard .vl{font-size:1.9rem;margin-top:16px}
 .hand-panel .info-btn{background:var(--hero-chip);color:var(--hero-ink);border-color:var(--hero-line)}
+/* 平板／手機橫式：維持電腦版三欄牌桌（左玩家・中央城市・右行動），等比例縮小 */
 @media(max-width:980px){
- .table-grid{grid-template-columns:1fr;gap:11px}
- .players-col{display:grid;grid-template-columns:1fr 1fr;gap:9px;order:1}
- .actions-col{position:static;flex-direction:row;flex-wrap:wrap;order:2}
- .actions-col>*{flex:1 1 200px}
- .center-col{order:3}
+ .table-grid{grid-template-columns:minmax(150px,190px) minmax(0,1fr) minmax(150px,190px);
+  gap:10px;margin-top:11px}
+ .players-col{gap:8px}
+ .p-row{padding:8px;gap:7px}
+ .avatar{width:38px;height:38px;font-size:1rem}
+ .score-pill{font-size:.85rem;padding:3px 9px;gap:5px}
+ .p-name{font-size:.92rem}
+ .p-sub{font-size:.74rem}
+ .actions-col{gap:9px;position:sticky;top:8px}
+ .action-pill{padding:12px 14px;gap:9px;min-height:58px}
+ .action-pill .ic{width:36px;height:36px}
+ .action-pill .at{font-size:.98rem}
+ .action-pill .ad{font-size:.76rem}
+ .center-card{padding:11px}
+ .city-grid{grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px}
+ .cube-panel{padding:11px}
+ .cube-panel .controls{flex-direction:column;align-items:stretch;gap:7px}
+ .cube-panel .stepper{justify-content:space-between}
 }
+/* 手機直式：縮小版電腦牌桌——頂部精簡一列、左窄玩家列、中央城市、右行動欄並排同屏，
+   底部手牌整排；聊天／筆記／紀錄在手牌下方。名字與狀態整欄橫排，不逐字直排、不橫溢 */
 @media(max-width:640px){
- .table-top{padding:10px 11px;gap:10px;flex-wrap:wrap}
- .table-top .tt-main{flex:1 1 100%;order:3}
- .table-top .top-actions{margin-left:auto}
- .round-box{padding:6px 10px}.round-box .rb-num{font-size:1.3rem}
- .table-top .tt-phase{font-size:1.1rem}
- .players-col{grid-template-columns:1fr 1fr}
- /* 手機直式：兩欄玩家卡，頭像＋分數藥丸在上列，名字與狀態整欄橫排，不逐字直排 */
- .p-row{display:grid;grid-template-columns:auto minmax(0,1fr);
-  grid-template-areas:"avatar score" "name name" "sub sub" "backs backs";
-  column-gap:7px;row-gap:4px;align-items:center;padding:8px}
- .p-main{display:contents}
- .avatar{grid-area:avatar;width:32px;height:32px;font-size:.9rem}
- .score-pill{grid-area:score;justify-self:start;max-width:100%;white-space:nowrap;
-  writing-mode:horizontal-tb;font-size:.8rem;padding:3px 8px;gap:5px}
- .p-name{grid-area:name;font-size:.95rem;margin-top:1px}
- .p-sub{grid-area:sub;font-size:.78rem;margin-top:0}
- .cardbacks{grid-area:backs;margin-top:1px}
- .hand-panel{padding:13px 12px 15px}
- .hand-panel .handcard{min-width:96px;min-height:128px}
- .hand-panel .handcard .vl{font-size:1.6rem}
- .msg-bubble{border-radius:20px;padding:10px 14px}
+ .wrap{padding:6px 6px 36px}
+ .table-top{padding:8px 9px;gap:7px;flex-wrap:nowrap;border-radius:14px}
+ .round-box{padding:5px 7px;border-radius:10px}
+ .round-box .rb-label{font-size:.62rem;letter-spacing:.12em}
+ .round-box .rb-num{font-size:1.08rem}
+ .round-box .rb-num small{display:block;font-size:.64rem;margin-top:1px;white-space:nowrap}
+ .table-top .tt-main{flex:1 1 auto;min-width:0}
+ .table-top .tt-phase{font-size:.98rem;line-height:1.35}
+ .table-top .tt-instr{font-size:.74rem;line-height:1.45}
+ .table-top .tt-room{gap:4px;margin-top:5px;font-size:.7rem}
+ .table-top .roomcode{font-size:.88rem;letter-spacing:.12em}
+ .table-top .btn.mini{font-size:.66rem;padding:2px 6px;min-height:28px}
+ .table-top .top-actions{flex-direction:column;align-items:stretch;gap:5px;margin-left:0}
+ .table-top .top-actions .btn.mini{white-space:nowrap;font-size:.68rem;padding:3px 7px}
+ .last-action{margin-top:7px;padding:8px 10px;font-size:.78rem;border-radius:12px}
+ .table-grid{grid-template-columns:minmax(74px,24%) minmax(0,1fr) minmax(74px,24%);
+  gap:5px;margin-top:8px}
+ .players-col{gap:6px}
+ .p-row{flex-direction:column;align-items:stretch;gap:4px;padding:7px 6px;border-radius:12px}
+ .p-main{min-width:0}
+ .avatar{width:30px;height:30px;font-size:.92rem;border-width:2px}
+ .score-pill{max-width:100%;white-space:normal;writing-mode:horizontal-tb;
+  justify-content:center;text-align:center;font-size:.7rem;padding:3px 6px;gap:4px;line-height:1.35}
+ .p-name{font-size:.82rem;margin-top:4px}
+ .p-name .badge{font-size:.62rem;padding:0 5px;margin-left:3px}
+ .p-sub{font-size:.68rem;line-height:1.45}
+ .cardbacks{margin-top:4px;flex-wrap:wrap}
+ .cardback{width:11px;height:16px}
+ .msg-bubble{border-radius:16px;padding:8px 10px;font-size:.78rem;margin-bottom:8px}
+ .center-card{padding:8px;border-radius:13px;margin-top:8px}
+ .center-card>h2{font-size:.86rem}
+ .legend{gap:4px 8px;font-size:.64rem;margin-top:6px;line-height:1.4}
+ .legend .chip{min-height:18px;padding:0 4px;font-size:.64rem}
+ .city-grid{grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+ .city{border-radius:10px}
+ .city-head{padding:5px 6px;font-size:.78rem;gap:3px}
+ .city-head .num{font-size:.62rem}
+ .city-body{padding:6px}
+ .comp{gap:3px;margin-bottom:5px}
+ .chip{font-size:.66rem;padding:1px 4px;min-height:20px;border-width:1px;border-radius:6px}
+ .city .lbl{font-size:.64rem;margin:5px 0 2px;line-height:1.4}
+ .city .small{font-size:.7rem}
+ .cube-row{font-size:.7rem;gap:3px}
+ .sq{width:11px;height:11px}.sq.small{width:8px;height:8px}
+ .city .pick-btn{font-size:.68rem;padding:4px 5px;min-height:34px;line-height:1.35;white-space:normal}
+ .badge-card{padding:5px 7px;font-size:.72rem;border-radius:9px}
+ .police{gap:5px}
+ .result-row{padding:7px 8px;font-size:.78rem}
+ .actions-col{gap:7px;position:sticky;top:6px}
+ .action-pill{flex-direction:column;align-items:center;text-align:center;gap:5px;
+  padding:10px 6px;border-radius:18px;min-height:0}
+ .action-pill .ic{width:32px;height:32px;border-radius:10px;font-size:.92rem}
+ .action-pill .at{font-size:.84rem}
+ .action-pill .ad{font-size:.66rem;line-height:1.4}
+ .cube-panel{padding:8px 6px;border-radius:14px;font-size:.8rem}
+ .cube-panel .controls{flex-direction:column;align-items:stretch;gap:6px;margin-top:6px}
+ .cube-panel .stepper{justify-content:space-between;gap:3px;padding:3px 4px;border-radius:10px}
+ .cube-panel .stepper button{width:30px;height:34px;min-height:34px;border-radius:8px}
+ .cube-panel .stepper .n{font-size:1rem;min-width:1.1em}
+ .cube-panel .instr{font-size:.72rem;line-height:1.5}
+ .hand-panel{padding:11px 10px 13px;margin-top:10px;border-radius:15px}
+ .hand-panel h2{font-size:1rem}
+ .hand-panel .hand{flex-wrap:nowrap;gap:6px;margin-top:8px}
+ .hand-panel .handwrap{flex:1 1 0;min-width:0}
+ .hand-panel .handcard{width:100%;min-width:0;min-height:96px;padding:8px 4px;border-radius:12px}
+ .hand-panel .handcard .ct{flex-direction:column;gap:3px;font-size:.74rem}
+ .hand-panel .handcard .kind{font-size:.64rem;padding:0 6px}
+ .hand-panel .handcard .vl{font-size:1.28rem;margin-top:7px}
+ .hand-panel .handcard.event .vl{font-size:1.05rem}
+ .hand-panel .info-btn{min-height:30px;font-size:.72rem;padding:2px 4px}
+ .hand-panel .note{font-size:.78rem}
 }
-@media(max-width:340px){.players-col{grid-template-columns:1fr}}
-/* 手機橫式／矮螢幕：壓縮間距、玩家列自動排欄，標題列不固定、不遮文字 */
+/* 手機橫式／矮螢幕：壓縮間距，維持三欄牌桌，標題列不固定、不遮文字 */
 @media(max-height:540px){
- .wrap{padding:8px 10px 32px}
  .banner{padding:14px 18px 0}.banner h1{font-size:1.6rem}.banner .sky{height:30px}
  .table-top{padding:9px 11px;gap:9px}
  .round-box .rb-num{font-size:1.2rem}
  .table-top .tt-phase{font-size:1.05rem}
  .table-top .tt-instr{line-height:1.45}
- .players-col{grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}
  .hand-panel .handcard{min-height:112px}
  .hand-panel .handcard .vl{margin-top:8px;font-size:1.5rem}
  .card{padding:12px;margin-top:10px}
- .action-pill{min-height:54px;padding:11px 16px}
  .log{max-height:200px}
+}
+@media(max-height:540px) and (max-width:640px){
+ .wrap{padding:6px 6px 32px}
+ .table-top{padding:8px 9px;gap:7px}
+ .round-box .rb-num{font-size:1.08rem}
+ .table-top .tt-phase{font-size:.98rem}
+ .hand-panel .handcard{min-height:96px}
+ .hand-panel .handcard .vl{margin-top:7px;font-size:1.28rem}
 }
 @media(max-height:540px) and (min-width:981px){
  .table-grid{grid-template-columns:210px minmax(0,1fr) 230px}
@@ -366,9 +436,8 @@ var BOT_LEVEL_NOTES=[
  "會評估城市收益與芝加哥獎金，帶一點隨機性。",
  "評估城市期望收益與事件風險，保留小方塊用在關鍵城市。",
  "精算隱藏卡期望值、芝加哥半額與警察卡結束時機，並針對領先者搶城。"];
-var BOT_SPEEDS=["慢","中","快","超慢"];
-var BOT_SPEED_FACTORS=[4,2,1,6];
-var BOT_SPEED_ORDER=[3,0,1,2];
+var BOT_SPEEDS=["超慢","慢","中","快"];
+var BOT_SPEED_FACTORS=[6,4,2,1];
 var EVENT_INFO={
  gun:"事件卡・手槍：結算時控制該城的一方永久移除 1 個大方塊（之後每回合都少一個）。",
  exile:"事件卡・驅逐：結算時控制該城的一方把驅逐標記放到該城，之後不能在該城派人；每方只有 1 個標記，再取得會移動。",
@@ -396,7 +465,7 @@ var client={mode:null,myName:"",code:"",peer:null,hostConn:null,conns:{},mySeatI
   snapshot:null,lastSeen:{},lastHostMsg:0,visibleSince:Date.now(),
   migrating:false,reconnectTimer:null,leaving:false,claimAttempts:0,
   migrationStage:0,reconnectFails:0,
-  home:{count:4,name:"",code:"",botLevel:1,botSpeed:1},
+  home:{count:4,name:"",code:"",botLevel:1,botSpeed:2},
   ui:{selKey:null,selBig:1,selSmall:0,turnKey:"",scrollKey:"",note:"",gameId:null,chatDraft:""}};
 var host=null,botTimer=null,countdownTimer=null,resolveTimer=null,botToken=0;
 function log(G,msg){G.log.unshift(msg);if(G.log.length>90)G.log.length=90;}
@@ -477,11 +546,11 @@ function normalizeSettings(G,s){
   s.botLevel=(s.botLevel===undefined||s.botLevel===null||isNaN(+s.botLevel))?
     1:clamp(Math.round(+s.botLevel),0,3);
   s.botSpeed=(s.botSpeed===undefined||s.botSpeed===null||isNaN(+s.botSpeed))?
-    1:clamp(Math.round(+s.botSpeed),0,3);
+    2:clamp(Math.round(+s.botSpeed),0,3);
   return s;}
 function botSpeed(G){
-  var sp=G&&G.settings?G.settings.botSpeed:1;
-  return (sp===undefined||sp===null||isNaN(+sp))?1:clamp(Math.round(+sp),0,3);}
+  var sp=G&&G.settings?G.settings.botSpeed:2;
+  return (sp===undefined||sp===null||isNaN(+sp))?2:clamp(Math.round(+sp),0,3);}
 function hostCreateRoom(name,settings,solo){
   if(!solo&&typeof Peer==="undefined"){
     client.error="建立房間失敗：連線元件載入失敗，請檢查網路後重新整理再試（快速單人測試仍可遊玩）。";
@@ -1512,7 +1581,7 @@ function rulesHTML(){
   '<li><b>看牌顏色：</b>手牌整張是對應城市的顏色；城市組成標籤中，暗色＝那張在你手上、淡化打勾＝已公開、亮色＝未知（可能是隱藏卡、別人手牌或移出的牌）。公開卡用城市色實心，最後公開的一張有金框。</li>'+
   '<li><b>勝負：</b>最高金錢勝（6 人比隊伍總分）；同分比剩餘大方塊、再比小方塊，仍同分並列獲勝。</li>'+
   '<li><b>機器人難度：</b>簡單／中等／困難／專家四檔（預設中等），在快速單人或準備室由房主設定、全房共用。難度只影響機器人的決策品質，機器人只用自己的手牌與公開資訊判斷，不會偷看隱藏卡。全真人對局不顯示機器人難度。</li>'+
-  '<li><b>機器人速度：</b>超慢／慢／中（預設）／快四檔，在快速單人或準備室設定，實際縮放機器人行動延遲。</li>'+
+  '<li><b>機器人速度：</b>超慢／慢／中／快四檔（預設中），在快速單人或準備室設定，實際縮放機器人行動延遲。</li>'+
   '<li><b>切換背景與房主接手：</b>遊玩中切到其他分頁或背景處理事情不會被判定斷線，回來會自動同步最新狀態。房主若離線，其他玩家不用退出，由最早加入的在線真人接手主持，遊戲繼續。</li>'+
   '<li><b>上一位行動與聊天室：</b>畫面上方顯示上一位玩家公開的牌與派人結果（未公開的手牌不會顯示）；下方玩家聊天室可與同房真人玩家打字聊天，機器人不發言。</li>'+
   '<li><b>看牌說明：</b>點城市組成標籤、公開卡或手牌下方的「說明」，可看該卡的技能／效果。</li>'+
@@ -1542,8 +1611,8 @@ function renderHome(){
   html+=segHTML("機器人難度",BOT_LEVELS.map(function(name,i){
     return {value:i,label:name};}),h.botLevel,"uiHomeBotLevel",false);
   html+='<p class="note">'+BOT_LEVEL_NOTES[h.botLevel]+'</p>';
-  html+=segHTML("機器人出牌速度",BOT_SPEED_ORDER.map(function(i){
-    return {value:i,label:BOT_SPEEDS[i]};}),h.botSpeed,"uiHomeBotSpeed",false);
+  html+=segHTML("機器人出牌速度",BOT_SPEEDS.map(function(name,i){
+    return {value:i,label:name};}),h.botSpeed,"uiHomeBotSpeed",false);
   html+='<button type="button" class="btn primary home-btn" onclick="uiSolo()">開始單人測試</button>'+
     '<p class="note">6 人自動分 3 隊，你與一位機器人同隊。城市組合用預設第一組；多人房間可在準備室更改。</p></section></div>';
   html+='<section class="card">'+rulesHTML()+'</section>';
@@ -1659,8 +1728,8 @@ function renderLobby(v){
       html+=segHTML("機器人難度（全房共用）",BOT_LEVELS.map(function(name,i){
         return {value:i,label:name};}),botLevel(v),"uiSetBotLevel",!isHost);
       html+='<p class="note">'+BOT_LEVEL_NOTES[botLevel(v)]+'</p>';
-      html+=segHTML("機器人出牌速度",BOT_SPEED_ORDER.map(function(i){
-        return {value:i,label:BOT_SPEEDS[i]};}),botSpeed(v),"uiSetBotSpeed",!isHost);}
+      html+=segHTML("機器人出牌速度",BOT_SPEEDS.map(function(name,i){
+        return {value:i,label:name};}),botSpeed(v),"uiSetBotSpeed",!isHost);}
     html+='<label class="fld">城市組合</label><div class="seg" role="group" aria-label="城市組合">';
     COMBOS[s.playerCount].forEach(function(combo,i){
       html+='<button type="button" class="'+(i===s.combo?"on":"")+'" '+(isHost?"":"disabled")+
@@ -1980,7 +2049,12 @@ function renderGame(v){
     v.log.map(function(m){return '<div>'+esc(m)+'</div>';}).join("")+'</div></section>';
   html+='<section class="card">'+rulesHTML()+'</section>';
   document.getElementById("app").innerHTML=html;}
-function uiReveal(idx){sendAction({type:"reveal",idx:idx});}
+function uiReveal(idx){sendAction({type:"reveal",idx:idx});
+  /* 手機／平板手牌在牌桌下方：公開後自動回到牌桌頂部，中央城市與右側派人按鈕同屏 */
+  if(window.innerWidth<=980){
+    var tt=document.querySelector(".table-top");
+    if(tt&&tt.scrollIntoView)tt.scrollIntoView({behavior:"smooth",block:"start"});
+    else if(window.scrollTo)window.scrollTo({top:0,behavior:"smooth"});}}
 function uiSelectCity(key){
   var v=client.view;if(!v)return;var me=playerById(v,v.mySeatId);if(!me)return;
   client.ui.selKey=(key==="chi"?"chi":+key);
@@ -1992,9 +2066,7 @@ function uiSelectCity(key){
   client.ui.selSmall=smallUse;
   client.ui.selBig=Math.min(bigAvail(v,me),want-smallUse);
   if(client.ui.selBig<0)client.ui.selBig=0;
-  render();
-  if(window.innerWidth<980){var ac=document.getElementById("actionsCol");
-    if(ac&&ac.scrollIntoView)ac.scrollIntoView({behavior:"smooth",block:"center"});}}
+  render();}
 function uiStepCube(kind,delta){
   if(kind==="big")client.ui.selBig=clamp(client.ui.selBig+delta,0,9);
   else client.ui.selSmall=clamp(client.ui.selSmall+delta,0,9);
