@@ -2337,6 +2337,231 @@ html[data-theme="dark"] .full-rules-bottom{background:var(--panel,#111111);color
 <h3>勝負</h3><p>最高金錢勝（6 人比隊伍總分）；同分比剩餘大方塊、再比小方塊，仍同分並列獲勝。</p>
 <h3>看牌與網頁版操作</h3><ul><li>手牌整張是對應城市的顏色；城市組成標籤中，暗色＝那張在你手上、淡化打勾＝已公開、亮色＝未知（可能是隱藏卡、別人手牌或移出的牌）。公開卡用城市色實心，最後公開的一張有金框。點城市組成標籤、公開卡或手牌下方的「說明」可看效果。</li><li>機器人難度簡單／中等（預設）／困難／專家，全房共用；機器人只用自己的手牌與公開資訊，不偷看隱藏卡。速度超慢／慢／中／快（預設中）。全真人對局不顯示機器人難度。</li><li>切換背景不會被判定斷線，回來自動同步；房主離線由最早加入的在線真人接手主持，遊戲繼續。畫面上方顯示上一位玩家公開的牌與派人結果（未公開手牌不顯示）；下方聊天室供真人聊天，機器人不發言。</li></ul>
 </details>
+
+<!-- cover-v2: 全版主題封面＋玩法指南/設定彈窗（原創 CSS/SVG，只改首頁封面，不動遊戲邏輯） -->
+<style>
+#coverV2{position:fixed;inset:0;z-index:9000;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,#0b1026 0%,#1c2342 55%,#3a2338 100%);color:#fff;font-family:inherit}
+#coverV2[hidden],#coverIcons[hidden]{display:none!important}
+#coverV2 .cv-inner{min-height:100dvh;max-width:760px;margin:0 auto;display:flex;flex-direction:column;padding:18px 18px 22px;box-sizing:border-box}
+#coverV2 .cv-title{font-size:clamp(2.4rem,9vw,4.2rem);font-weight:900;letter-spacing:.04em;line-height:1.12;text-align:center;margin:26px 96px 4px;text-shadow:0 3px 0 rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.45)}
+#coverV2 .cv-sub{text-align:center;font-size:clamp(.95rem,3.6vw,1.15rem);font-weight:700;opacity:.96;margin:2px 8px 0;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#coverV2 .cv-players{display:block;width:max-content;max-width:90%;margin:10px auto 0;padding:4px 16px;border:2px solid #e8c15a;border-radius:999px;background:rgba(10,16,28,.55);color:#ffe9a8;font-weight:900}
+#coverV2 .cv-art{flex:1;display:flex;align-items:center;justify-content:center;min-height:170px;padding:8px 0}
+#coverV2 .cv-art svg{width:min(92vw,520px);max-height:44dvh;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
+#coverV2 .cv-panel{background:rgba(10,16,28,.62);border:1.5px solid rgba(232,193,90,.75);border-radius:20px;padding:14px;backdrop-filter:blur(3px)}
+#coverV2 .cv-row{display:flex;gap:10px}
+#coverV2 .cv-field{flex:1;min-width:0}
+#coverV2 .cv-field label{display:block;font-size:.85rem;font-weight:900;color:#ffe9a8;margin:0 0 5px 4px}
+#coverV2 .cv-field input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:2px solid rgba(232,193,90,.8);background:#fffdf4;color:#1c2433;font-size:1.05rem;font-weight:700;outline:none}
+#coverV2 .cv-field input:focus{border-color:#ffd93b;box-shadow:0 0 0 3px rgba(255,217,59,.45)}
+#coverV2 .cv-code{flex:0 0 38%}
+#coverV2 .cv-code input{text-transform:uppercase;text-align:center;letter-spacing:.18em}
+#coverV2 .cv-err{color:#ffd2d2;font-weight:800;text-align:center;margin:10px 4px 0}
+#coverV2 .cv-err:empty{display:none}
+#coverV2 .cv-btn{display:block;width:100%;margin-top:12px;padding:17px 16px;border-radius:16px;font-size:1.35rem;font-weight:900;letter-spacing:.14em;cursor:pointer}
+#coverV2 .cv-create{background:linear-gradient(180deg,#ffe27a,#e8b83a 55%,#c9931d);color:#3a2703;border:3px solid #fff0b3;box-shadow:0 6px 0 #8a6410,0 12px 22px rgba(0,0,0,.35)}
+#coverV2 .cv-join{background:linear-gradient(180deg,#17445c,#0d2b3d);color:#fff;border:3px solid #e8c15a;box-shadow:0 6px 0 rgba(0,0,0,.45),0 12px 22px rgba(0,0,0,.35)}
+#coverV2 .cv-btn:active{transform:translateY(3px)}
+#coverV2 .cv-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+#coverV2 .cv-links button{background:rgba(10,16,28,.55);color:#ffe9a8;border:1.5px solid rgba(232,193,90,.8);border-radius:999px;padding:8px 16px;font-weight:900;cursor:pointer}
+#coverIcons{position:fixed;top:12px;right:12px;z-index:9100;display:flex;gap:9px}
+#coverIcons button{width:48px;height:48px;border-radius:50%;border:2.5px solid #e8c15a;background:radial-gradient(circle at 35% 30%,#1d5b74,#0b2c3d 70%);color:#ffe9a8;font-size:1.35rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:0}
+#coverIcons button.cv-theme{width:40px;height:40px;font-size:1.05rem;align-self:center}
+.cv-modal{position:fixed;inset:0;z-index:9200;background:rgba(4,8,16,.72);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.cv-modal[hidden]{display:none!important}
+.cv-box{background:linear-gradient(180deg,#123243,#0a2233);color:#fdf6dd;border:2.5px solid #e8c15a;border-radius:18px;max-width:620px;width:100%;max-height:88dvh;display:flex;flex-direction:column;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.cv-box-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}
+.cv-box-head h2{margin:0;font-size:1.6rem;color:#ffd93b;letter-spacing:.08em}
+.cv-x{width:42px;height:42px;border-radius:50%;border:2.5px solid #e8c15a;background:#0b2c3d;color:#ffd93b;font-size:1.25rem;font-weight:900;cursor:pointer;flex:0 0 auto}
+.cv-box-body{overflow-y:auto;padding:6px 20px 20px;line-height:1.75}
+.cv-sec{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(232,193,90,.35)}
+.cv-sec:last-child{border-bottom:none}
+.cv-sec .cv-ico{font-size:1.9rem;flex:0 0 46px;text-align:center}
+.cv-sec h3{margin:0 0 4px;color:#ffd93b;font-size:1.12rem}
+.cv-sec p{margin:0}
+.cv-set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid rgba(232,193,90,.35);font-weight:800;font-size:1.05rem}
+.cv-toggle{min-width:96px;padding:10px 18px;border-radius:12px;border:2.5px solid #e8c15a;background:#0d2b3d;color:#fff;font-weight:900;cursor:pointer}
+.cv-toggle.on{background:linear-gradient(180deg,#3ec6b8,#1d8f83);color:#fff}
+.cv-vol{display:flex;align-items:center;gap:12px;flex:1;justify-content:flex-end}
+.cv-vol input[type=range]{flex:1;max-width:240px;accent-color:#e8c15a;height:28px}
+.cv-guide-btn{margin-top:16px;width:100%;padding:13px;border-radius:12px;border:2.5px solid #e8c15a;background:#0d2b3d;color:#ffe9a8;font-size:1.1rem;font-weight:900;cursor:pointer}
+html.cover-reduce-motion *,html.cover-reduce-motion *::before,html.cover-reduce-motion *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+@media (max-width:520px){#coverV2 .cv-title{margin:34px 0 4px}#coverV2 .cv-inner{padding:14px 14px 18px}#coverIcons button{width:44px;height:44px}}
+</style>
+<div id="coverIcons">
+  <button type="button" id="cvThemeBtn" class="cv-theme" aria-label="切換淺色／深色主題" title="淺色／深色主題">☾</button>
+  <button type="button" id="cvGuideBtn" aria-label="玩法指南" title="玩法指南">📖</button>
+  <button type="button" id="cvSettingsBtn" aria-label="設定" title="設定">⚙️</button>
+</div>
+<div id="coverV2">
+  <div class="cv-inner">
+    <h1 class="cv-title">黑幫老大</h1>
+    <p class="cv-sub">1930 年代城市夜裡，派人搶下地盤</p>
+    <span class="cv-players">2–6 人・房間碼加入・不用帳號</span>
+    <div class="cv-art"><svg viewBox="0 0 400 300" role="img" aria-label="1930年代城市夜景與西裝帽"><circle cx="332" cy="48" r="25" fill="#f5eeda"/><circle cx="322" cy="42" r="21" fill="#141b38"/><g fill="#fff"><circle cx="48" cy="36" r="3"/><circle cx="120" cy="24" r="2.5"/><circle cx="220" cy="40" r="3"/><circle cx="282" cy="22" r="2.5"/></g><g fill="#11172e"><rect x="8" y="108" width="54" height="142"/><rect x="70" y="76" width="62" height="174"/><rect x="268" y="84" width="58" height="166"/><rect x="332" y="122" width="56" height="128"/></g><g fill="#ffd93b"><path d="M20 126h9v12h-9zM38 126h9v12h-9zM20 150h9v12h-9zM84 96h10v13H84zM104 96h10v13h-10zM84 122h10v13H84zM104 122h10v13h-10zM84 148h10v13H84zM282 104h10v13h-10zM302 104h10v13h-10zM282 130h10v13h-10zM344 140h9v12h-9zM362 164h9v12h-9z"/></g><rect x="76" y="176" width="50" height="20" rx="9" fill="none" stroke="#ff5da2" stroke-width="4"/><rect x="276" y="168" width="44" height="19" rx="9" fill="none" stroke="#39d5e8" stroke-width="4"/><g><ellipse cx="200" cy="196" rx="86" ry="17" fill="#0a0a12"/><path d="M146 196v-52q0-16 18-16h72q18 0 18 16v52z" fill="#16161f"/><rect x="146" y="168" width="108" height="15" fill="#c9a227"/><path d="M150 250l50-34 50 34v34H150z" fill="#101018"/><path d="M186 224h28l-14 42z" fill="#f2ead8"/><path d="M196 230h8l4 34h-16z" fill="#8e1f2f"/></g><rect x="0" y="282" width="400" height="18" fill="#080b18"/><g stroke="#ffd93b" stroke-width="4"><path d="M44 282v-34"/><path d="M356 282v-34"/></g><circle cx="44" cy="242" r="8" fill="#ffe9a8"/><circle cx="356" cy="242" r="8" fill="#ffe9a8"/></svg></div>
+    <div class="cv-panel">
+      <div class="cv-row">
+        <div class="cv-field"><label for="cvName">你的暱稱</label><input type="text" id="cvName" maxlength="12" placeholder="例如：阿銘" autocomplete="off"></div>
+        <div class="cv-field cv-code"><label for="cvCode">房間碼（加入用）</label><input type="text" id="cvCode" maxlength="4" placeholder="ABCD" autocomplete="off"></div>
+      </div>
+      <p class="cv-err" id="cvErr" role="alert"></p>
+      <button type="button" class="cv-btn cv-create" id="cvCreate">建立房間</button>
+      <button type="button" class="cv-btn cv-join" id="cvJoin">加入房間</button>
+      <div class="cv-links">
+        <button type="button" id="cvSolo">快速單人測試</button>
+        <button type="button" id="cvMore">人數／機器人／模式設定</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cv-modal" id="cvGuideModal" hidden role="dialog" aria-modal="true" aria-label="玩法指南">
+  <div class="cv-box">
+    <div class="cv-box-head"><h2>玩法指南</h2><button type="button" class="cv-x" data-cv-close aria-label="關閉">✕</button></div>
+    <div class="cv-box-body"><div class="cv-sec"><div class="cv-ico">👥</div><div><h3>人數與目標</h3><p>2～6 人；6 人為 3 隊各 2 人團隊戰。派方塊搶城市、取得隱藏卡，金錢最高者獲勝。</p></div></div><div class="cv-sec"><div class="cv-ico">🏙️</div><div><h3>城市與手牌</h3><p>每座城市老大卡顯示其卡片組成；每回合各城抽 1 張面朝下為隱藏卡，其餘混洗發手牌（2～4 人 5 張、5～6 人 4 張）。方塊 2～5 人每人大 6 小 3，6 人每人大 5 小 2。</p></div></div><div class="cv-sec"><div class="cv-ico">🕴️</div><div><h3>你的行動</h3><p>先公開 1 張手牌疊到對應城市（提供資訊，不直接給獎勵）；再選擇不派人，或選一座城市放 1 個以上方塊。放完後你在該城總數必須嚴格大於任何其他一方，不能追平；已領先的城市不可再加派。</p></div></div><div class="cv-sec"><div class="cv-ico">🚔</div><div><h3>警察卡與回合</h3><p>警察卡 5 張，每回合倒數第二輪翻 1 張累計；湊出 3 個同色（萬用可作金或銀）時本回合為最後一回合，通常 3～5 回合。</p></div></div><div class="cv-sec"><div class="cv-ico">💰</div><div><h3>結算與勝負</h3><p>逐城由方塊最多者取得隱藏卡：金錢、驅逐、手槍、火拚、醫院、監獄、竊盜各有效果。芝加哥控制者得前方城市最後公開卡面額總和的一半（向下取整）。最高金錢勝，同分比剩餘大方塊、再比小方塊。</p></div></div></div>
+  </div>
+</div>
+<div class="cv-modal" id="cvSettingsModal" hidden role="dialog" aria-modal="true" aria-label="設定">
+  <div class="cv-box">
+    <div class="cv-box-head"><h2>設定</h2><button type="button" class="cv-x" data-cv-close aria-label="關閉">✕</button></div>
+    <div class="cv-box-body">
+      <div class="cv-set-row"><span>遊戲音效</span><button type="button" class="cv-toggle" id="cvSoundToggle">開啟</button></div>
+      <div class="cv-set-row"><span>總音量</span><span class="cv-vol"><input type="range" id="cvVolume" min="0" max="100" step="1" aria-label="總音量"><b id="cvVolumeVal">100%</b></span></div>
+      <div class="cv-set-row"><span>減少動畫</span><button type="button" class="cv-toggle" id="cvMotionToggle">關閉</button></div>
+      <button type="button" class="cv-guide-btn" id="cvSettingsGuide">玩法指南</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var CODE_LEN=4;
+  var KEY="cover-settings-v2-hei-bang-lao-da";
+  var settings={sound:true,volume:100,reduceMotion:false};
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)settings={sound:saved.sound!==false,volume:Math.max(0,Math.min(100,+saved.volume||0)),reduceMotion:!!saved.reduceMotion};}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(settings));}catch(e){}}
+  function applyMotion(){document.documentElement.classList.toggle("cover-reduce-motion",settings.reduceMotion);}
+  applyMotion();
+  var audioCtx=null;
+  function beep(freq){
+    if(!settings.sound||settings.volume<=0)return;
+    try{
+      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=freq||880;
+      g.gain.value=0.18*(settings.volume/100);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start();g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.16);
+      o.stop(audioCtx.currentTime+0.17);
+    }catch(e){}
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target&&e.target.closest?e.target.closest("button"):null;
+    if(b&&!b.disabled)beep(b.id==="cvCreate"?1046:880);
+  },true);
+  var cover=document.getElementById("coverV2"),icons=document.getElementById("coverIcons");
+  var nameEl=document.getElementById("cvName"),codeEl=document.getElementById("cvCode"),errEl=document.getElementById("cvErr");
+  var dismissed=false;
+  try{var q=new URLSearchParams(location.search).get("room");if(q)codeEl.value=q.trim().toUpperCase().slice(0,CODE_LEN);}catch(e){}
+  function homeNameInput(){return document.getElementById("hostNameInput")||document.getElementById("hostName")||document.getElementById("nameInput");}
+  function homeCodeInput(){return document.getElementById("codeInput")||document.getElementById("joinCode");}
+  function syncToHome(){
+    var n=nameEl.value.trim().slice(0,12),c=codeEl.value.trim().toUpperCase();
+    ["hostNameInput","guestNameInput","hostName","joinName","nameInput"].forEach(function(id){
+      var el=document.getElementById(id);if(el)el.value=n;
+    });
+    ["codeInput","joinCode"].forEach(function(id){
+      var el=document.getElementById(id);if(el){el.value=c;el.dispatchEvent(new Event("input",{bubbles:true}));}
+    });
+    return {name:n,code:c};
+  }
+  function needName(){
+    if(nameEl.value.trim()){errEl.textContent="";return true;}
+    errEl.textContent="請先輸入你的暱稱。";nameEl.focus();return false;
+  }
+  document.getElementById("cvCreate").addEventListener("click",function(){
+    if(!needName())return;syncToHome();if(window.uiCreate)window.uiCreate();
+  });
+  document.getElementById("cvJoin").addEventListener("click",function(){
+    if(!needName())return;
+    if(codeEl.value.trim().length!==CODE_LEN){errEl.textContent="請輸入 "+CODE_LEN+" 碼房間碼。";codeEl.focus();return;}
+    errEl.textContent="";syncToHome();if(window.uiJoin)window.uiJoin();
+  });
+  document.getElementById("cvSolo").addEventListener("click",function(){
+    if(!needName())return;syncToHome();if(window.uiSolo)window.uiSolo();
+  });
+  document.getElementById("cvMore").addEventListener("click",function(){
+    syncToHome();dismissed=true;cover.hidden=true;window.scrollTo(0,0);
+  });
+  codeEl.addEventListener("input",function(){codeEl.value=codeEl.value.toUpperCase();});
+  nameEl.addEventListener("input",function(){if(nameEl.value.trim())errEl.textContent="";});
+  /* 主題切換（保留 bg-theme，與總站同步） */
+  var themeBtn=document.getElementById("cvThemeBtn");
+  function syncThemeIcon(){themeBtn.textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀":"☾";}
+  syncThemeIcon();
+  themeBtn.addEventListener("click",function(){
+    var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem("bg-theme",next);localStorage.setItem("board-games-theme",next);}catch(e){}
+    var btns=document.querySelectorAll(".theme-btn");
+    for(var i=0;i<btns.length;i++)btns[i].textContent=next==="dark"?"淺色主題":"深色主題";
+    var l=document.getElementById("themeLightBtn"),d=document.getElementById("themeDarkBtn");
+    if(l)l.setAttribute("aria-pressed",next==="light"?"true":"false");
+    if(d)d.setAttribute("aria-pressed",next==="dark"?"true":"false");
+    syncThemeIcon();
+  });
+  /* 彈窗 */
+  var guideModal=document.getElementById("cvGuideModal"),settingsModal=document.getElementById("cvSettingsModal");
+  function openModal(m){m.hidden=false;}
+  function closeModal(m){m.hidden=true;}
+  document.getElementById("cvGuideBtn").addEventListener("click",function(){openModal(guideModal);});
+  document.getElementById("cvSettingsBtn").addEventListener("click",function(){openModal(settingsModal);});
+  document.getElementById("cvSettingsGuide").addEventListener("click",function(){closeModal(settingsModal);openModal(guideModal);});
+  [guideModal,settingsModal].forEach(function(m){
+    m.addEventListener("click",function(e){if(e.target===m)closeModal(m);});
+    m.querySelector("[data-cv-close]").addEventListener("click",function(){closeModal(m);});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){closeModal(guideModal);closeModal(settingsModal);}
+  });
+  /* 設定控制 */
+  var soundToggle=document.getElementById("cvSoundToggle"),motionToggle=document.getElementById("cvMotionToggle");
+  var vol=document.getElementById("cvVolume"),volVal=document.getElementById("cvVolumeVal");
+  function syncSettingsUI(){
+    soundToggle.textContent=settings.sound?"開啟":"關閉";
+    soundToggle.classList.toggle("on",settings.sound);
+    motionToggle.textContent=settings.reduceMotion?"開啟":"關閉";
+    motionToggle.classList.toggle("on",settings.reduceMotion);
+    vol.value=settings.volume;volVal.textContent=settings.volume+"%";
+  }
+  syncSettingsUI();
+  soundToggle.addEventListener("click",function(){settings.sound=!settings.sound;save();syncSettingsUI();if(settings.sound)beep(1046);});
+  motionToggle.addEventListener("click",function(){settings.reduceMotion=!settings.reduceMotion;save();applyMotion();syncSettingsUI();});
+  vol.addEventListener("input",function(){settings.volume=+vol.value;volVal.textContent=settings.volume+"%";save();});
+  vol.addEventListener("change",function(){beep(880);});
+  /* 首頁才顯示封面與右上圖示；進準備室/遊戲自動隱藏，不擋中止/離開 */
+  function refresh(){
+    var home=!!homeNameInput();
+    var joining=false;
+    try{joining=!!(window.client&&window.client.joining);}catch(e){}
+    if(!home){dismissed=false;cover.hidden=true;icons.hidden=true;return;}
+    icons.hidden=false;
+    cover.hidden=dismissed||joining;
+    if(!nameEl.value){var hn=homeNameInput();if(hn&&hn.value)nameEl.value=hn.value;}
+    if(!codeEl.value){var hc=homeCodeInput();if(hc&&hc.value)codeEl.value=hc.value.toUpperCase();}
+    if(!cover.hidden){
+      var err=document.querySelector("#app .err");
+      if(err&&err.textContent.trim()&&!errEl.textContent)errEl.textContent=err.textContent.trim();
+    }
+  }
+  refresh();
+  setInterval(refresh,400);
+  if(window.MutationObserver){
+    var app=document.getElementById("app");
+    if(app)new MutationObserver(refresh).observe(app,{childList:true,subtree:false});
+  }
+})();
+</script>
+
 <!-- scroll-preserve-v1: 玩家列/手牌列等捲動位置在重繪後保留，不跳回原位 -->
 <script>
 (function(){
