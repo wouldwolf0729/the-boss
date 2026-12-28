@@ -687,14 +687,33 @@ function scheduleDisconnectCheck(seatId,conn){
     if(client.conns[seatId]&&client.conns[seatId]!==conn)return; /* 已重連 */
     if(conn.open)return; /* 連線其實還在（背景節流誤報） */
     hostHandleDisconnect(seatId,conn);},30000);}
+var seatDevices={};
+function deviceId(){
+  try{var k="bg-device-id",v=localStorage.getItem(k);
+    if(!v){v="d"+Math.random().toString(36).slice(2)+Date.now().toString(36);
+      localStorage.setItem(k,v);}
+    return v;}
+  catch(e){if(!client._deviceId)
+    client._deviceId="d"+Math.random().toString(36).slice(2)+Date.now().toString(36);
+    return client._deviceId;}}
 function hostHandleJoin(conn,data){
   var G=host,name=String(data.name||"").trim().slice(0,12)||"玩家",existing=null;
-  G.players.forEach(function(p){if(!p.isBot&&p.name===name&&p.seatId!==(G.hostSeatId||"s1")&&
-    (!p.connected||!client.conns[p.seatId]||!client.conns[p.seatId].open))existing=p;});
+  /* 同裝置優先接回原座位（舊連線看似還在也接回，重新整理不被同名拒絕）；
+     其次同名斷線座位，對局中同名一律接回。 */
+  G.players.forEach(function(p){
+    if(!p.isBot&&p.seatId!==(G.hostSeatId||"s1")&&data.device&&
+       seatDevices[p.seatId]===data.device)existing=p;});
+  if(!existing)G.players.forEach(function(p){if(!existing&&!p.isBot&&p.name===name&&
+    p.seatId!==(G.hostSeatId||"s1")&&
+    (!p.connected||!client.conns[p.seatId]||!client.conns[p.seatId].open||
+     G.phase!=="lobby"))existing=p;});
   if(existing){
+    if(data.device)seatDevices[existing.seatId]=data.device;
+    var oldConn=client.conns[existing.seatId];
+    if(oldConn&&oldConn!==conn){try{oldConn.close();}catch(e){}}
     existing.connected=true;conn._seatId=existing.seatId;client.conns[existing.seatId]=conn;
     client.lastSeen[existing.seatId]=Date.now();
-    log(G,name+" 重新連線。");broadcast();scheduleBots();return;}
+    log(G,name+" 重新連線。");broadcast();scheduleBots();maybeCountdown();return;}
   if(G.players.some(function(p){return !p.isBot&&p.name===name&&
       (p.seatId===(G.hostSeatId||"s1")||(p.connected&&client.conns[p.seatId]&&client.conns[p.seatId].open));})){
     conn.send({t:"reject",msg:"房間裡已有同名玩家，請換一個名字加入。"});return;}
@@ -702,6 +721,7 @@ function hostHandleJoin(conn,data){
   if(humans(G).length>=humanSlots(G)){conn.send({t:"reject",msg:"房間真人座位已滿（房主設定 "+humanSlots(G)+" 位真人）。"});return;}
   var seatId="s"+(G.players.length+1)+"-"+Math.floor(Math.random()*9999);
   var p=makePlayer(seatId,name,false);G.players.push(p);
+  if(data.device)seatDevices[seatId]=data.device;
   conn._seatId=seatId;client.conns[seatId]=conn;client.lastSeen[seatId]=Date.now();
   log(G,name+" 加入了房間。");cancelCountdown();broadcast();}
 function hostHandleDisconnect(seatId,conn){
@@ -965,7 +985,7 @@ function hostKickPlayer(seatId){
     try{ conn.send({t:"kicked",msg:"你已被房主移出房間。"}); }catch(e){}
     setTimeout(function(){ try{ conn.close(); }catch(e){} },300);
   }
-  delete client.conns[seatId];
+  delete client.conns[seatId];delete seatDevices[seatId];
   if(client.disconnectTimers&&client.disconnectTimers[seatId]){
     clearTimeout(client.disconnectTimers[seatId]);
     delete client.disconnectTimers[seatId];
@@ -1463,7 +1483,7 @@ function connectToHost(isReconnect){
     client.hostConn=conn;
     conn.on("open",function(){
       client.lastHostMsg=Date.now();
-      try{conn.send({t:"join",name:name});}catch(e){}});
+      try{conn.send({t:"join",name:name,device:deviceId()});}catch(e){}});
     conn.on("data",function(data){
       if(!data||client.peer!==peer)return;
       client.lastHostMsg=Date.now();
@@ -1607,6 +1627,7 @@ function claimHost(){
       client.error="接手房主失敗（房間碼連線未釋放），正在改以玩家身分重新連線…";
       client.migrating=false;scheduleGuestReconnect();render();}});}
 function leaveToHome(keepError){
+  clearRestore();
   client.leaving=true;
   if(client.reconnectTimer){clearTimeout(client.reconnectTimer);client.reconnectTimer=null;}
   if(client.peer){try{client.peer.destroy();}catch(e){}}
@@ -1692,7 +1713,7 @@ function askLeave(){
     "離開後可用相同名字與房間碼重新加入（對局中由機器人託管）。","確定離開",function(){
       client.leaving=true;
       if(!isHost)sendAction({type:"leave"});
-      setTimeout(function(){leaveToHome();render();},isHost?0:150);});}
+      client.leaving=true;client.intentionalLeave=true;clearRestore();setTimeout(function(){leaveToHome();render();},isHost?0:150);});}
 var toastTimer=null;
 function showToast(msg){
   var el=document.getElementById("toast");if(!el)return;
@@ -2297,7 +2318,123 @@ function render(){
 try{
   var roomParam=new URLSearchParams(window.location.search).get("room");
   if(roomParam)client.home.code=roomParam.trim().toUpperCase().slice(0,4);
+
 }catch(e){}
+/* refresh-restore-v1: 重新整理留在原房間/遊戲，不跳回創房首頁 */
+var RESTORE_KEY=PEER_PREFIX+"refresh-restore-v1";
+var restoring=false;
+function clearRestore(){try{client._rrOpened=false;}catch(e){}
+  try{sessionStorage.removeItem(RESTORE_KEY);}catch(e){}}
+function rrNote(){return client.ui.note||"";}
+function rrSetNote(v){client.ui.note=v||"";}
+function rrChatDraft(){return client.ui.chatDraft||"";}
+function rrSetChatDraft(v){client.ui.chatDraft=v||"";}
+function saveRestore(){
+  if(restoring)return;
+  try{
+    if(!client.mode){clearRestore();return;}
+    if(client.leaving||client.intentionalLeave){clearRestore();return;}
+    if(!client.myName||!client.code||client.code==="----")return;
+    if(client.mode==="host"&&!client.solo){
+      if(client.peer&&client.peer.open)client._rrOpened=true;
+      if(!client._rrOpened)return; /* 房間碼尚未登記成功前不存，避免存到別人的碼 */
+    }
+    var data={v:1,ts:Date.now(),mode:client.mode,name:client.myName,code:client.code,
+      mySeatId:client.mySeatId,solo:!!client.solo,home:client.home,
+      note:rrNote(),chatDraft:rrChatDraft(),
+      lastGameId:client.lastGameId,gameIdSeen:client.gameIdSeen,
+      uiGameId:client.ui?client.ui.gameId:undefined};
+    if(client.mode==="host"){
+      if(!host||!Array.isArray(host.players))return;
+      data.host=JSON.parse(JSON.stringify(host));data.host.countdown=null;
+      if(typeof seatDevices!=="undefined")
+        data.seatDevices=JSON.parse(JSON.stringify(seatDevices));
+      data.seq={};
+      if(typeof eventSeq!=="undefined")data.seq.eventSeq=eventSeq;
+      if(typeof moveSeq!=="undefined")data.seq.moveSeq=moveSeq;
+      if(typeof noticeSeq!=="undefined")data.seq.noticeSeq=noticeSeq;
+    }
+    /* 客人只存名字/房號/自己的筆記，不存 view/完整快照，隱藏資訊不落入儲存 */
+    sessionStorage.setItem(RESTORE_KEY,JSON.stringify(data));
+  }catch(e){}
+}
+function tryRestore(){
+  var raw=null;try{raw=sessionStorage.getItem(RESTORE_KEY);}catch(e){}
+  if(!raw)return false;
+  var d=null;try{d=JSON.parse(raw);}catch(e){}
+  if(!d||!d.code||!d.name||(d.mode!=="host"&&d.mode!=="guest")){
+    clearRestore();return false;}
+  try{var room=new URLSearchParams(location.search).get("room");
+    if(!room){var hm=String(location.hash||"").match(/room=([A-Za-z0-9]{4})/);
+      if(hm)room=hm[1];}
+    if(room&&room.toUpperCase()!==String(d.code).toUpperCase())return false;
+  }catch(e){}
+  if(d.home)client.home=Object.assign({},client.home,d.home);
+  client.myName=d.name;client.code=d.code;client.error="";
+  if(client.home){client.home.name=d.name;
+    if("joinName" in client.home)client.home.joinName=d.name;
+    if(!d.solo)client.home.code=d.code;}
+  if(d.mode==="host"){
+    if(!d.host||!Array.isArray(d.host.players)||!d.host.players.length){
+      clearRestore();return false;}
+    host=d.host;host.countdown=null;
+    client.mode="host";client.solo=!!d.solo;client.joining=false;
+    client.leaving=false;client.intentionalLeave=false;client.migrating=false;
+    client.reconnecting=false;client.recovery=null;client.claiming=false;
+    client._rrOpened=true;
+    client.mySeatId=d.mySeatId||host.hostSeatId||"s1";
+    client.hostSeatId=host.hostSeatId||client.mySeatId;
+    client.conns={};client.hostConn=null;client.peer=null;client.view=null;
+    if(d.seatDevices&&typeof seatDevices!=="undefined")seatDevices=d.seatDevices;
+    if(d.seq){
+      if(typeof eventSeq!=="undefined"&&d.seq.eventSeq)
+        eventSeq=Math.max(eventSeq,d.seq.eventSeq);
+      if(typeof moveSeq!=="undefined"&&d.seq.moveSeq)
+        moveSeq=Math.max(moveSeq,d.seq.moveSeq);
+      if(typeof noticeSeq!=="undefined"&&d.seq.noticeSeq)
+        noticeSeq=Math.max(noticeSeq,d.seq.noticeSeq);}
+    var guestAway=false;
+    host.players.forEach(function(p){
+      if(!p||p.isBot)return;
+      p.connected=(p.seatId===client.mySeatId);
+      if(p.graceUntil)p.graceUntil=0;
+      if(p.seatId!==client.mySeatId)guestAway=true;});
+    rrSetNote(d.note||"");rrSetChatDraft(d.chatDraft||"");
+    if(d.lastGameId!==undefined)client.lastGameId=d.lastGameId;
+    if(d.gameIdSeen!==undefined)client.gameIdSeen=d.gameIdSeen;
+    if(client.ui&&d.uiGameId!==undefined)client.ui.gameId=d.uiGameId;
+    
+    client.view=viewFor(client.mySeatId);
+    if(!client.solo&&typeof Peer!=="undefined"){client.hostPeerOpened=false;client.creating=true;tryOpenPeer(0,d.code);}
+    broadcast();
+    var restoredHost=host;
+    setTimeout(function(){
+      if(client.mode!=="host"||host!==restoredHost)return;
+      maybeCountdown();scheduleBots();
+    },guestAway&&!client.solo?5000:300);
+    return true;
+  }
+  client.mode="guest";client.solo=false;client.joining=true;client.joinAttempt=1;
+  client.leaving=false;client.intentionalLeave=false;client.view=null;
+  client.mySeatId=d.mySeatId||null;
+  if(d.lastGameId!==undefined)client.lastGameId=d.lastGameId;
+  
+  restoring=true;
+  setTimeout(function(){
+    restoring=false;
+    if(client.mode!=="guest"||client.view)return;
+    client.mode=null;client.joining=false;
+    joinRoom(d.name,d.code);
+    if(d.mySeatId&&!client.mySeatId)client.mySeatId=d.mySeatId;
+    rrSetNote(d.note||"");rrSetChatDraft(d.chatDraft||"");
+    
+  },50);
+  return true;
+}
+setInterval(saveRestore,800);
+window.addEventListener("pagehide",saveRestore);
+window.addEventListener("beforeunload",saveRestore);
+tryRestore();
 render();
 </script>
 <style>
